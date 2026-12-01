@@ -7,11 +7,17 @@
   <meta name="description" content="Freelance frontend developer building fast, responsive landing pages, business websites and web apps. See live projects, services and get a free quote within 24 hours.">
   <link rel="alternate" hreflang="ar" href="index-ar.html">
   <meta name="theme-color" content="#0b1118">
+  <meta name="robots" content="index, follow">
+  <!-- TODO: replace your-domain.com with your real domain, then uncomment:
+  <link rel="canonical" href="https://your-domain.com/index.html">
+  <meta property="og:url" content="https://your-domain.com/index.html"> -->
   <meta property="og:title" content="Moamen Fathy | Frontend Developer">
   <meta property="og:description" content="Fast, responsive websites that turn visitors into customers. View live projects and get a free quote.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="project2.webp">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Moamen Fathy | Frontend Developer">
+  <meta name="twitter:description" content="Fast, responsive websites that turn visitors into customers. View live projects and get a free quote.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1118'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='34' text-anchor='middle' fill='%23f0b44c'%3EM%3C/text%3E%3C/svg%3E">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"ProfessionalService","name":"Moamen Fathy — Frontend Developer","description":"Landing pages, business websites, UI design and web apps.","email":"moamenfathy279@gmail.com","telephone":"+201224234925","areaServed":"Worldwide","alumniOf":{"@type":"EducationalOrganization","name":"Information Technology Institute (ITI) – Creativa Menoufia"},"knowsAbout":["HTML5","CSS3","JavaScript","Angular","Bootstrap","Responsive web design"],"sameAs":["https://khamsat.com/user/moamenomar10","https://github.com/Moamenomar978","https://www.linkedin.com/in/moamen-fathy-67161a352/"]}
@@ -23,7 +29,19 @@
   <link rel="stylesheet" href="style.css">
   <noscript><style>.reveal,.reveal-left,.reveal-right,.skills-tools .tool-pill,.skills-tools .soft-pill{opacity:1!important;transform:none!important}</style></noscript>
 </head>
-<body>
+<body class="v7">
+<div id="preloader" role="status" aria-label="Loading">
+  <div class="preloader-inner">
+    <span class="preloader-logo">M</span>
+    <div class="preloader-track"><div class="preloader-bar"></div></div>
+    <p class="preloader-pct">0%</p>
+    <p class="preloader-name">Moamen Fathy</p>
+  </div>
+</div>
+<div id="pageOverlay" aria-hidden="true"><span class="overlay-mark">M</span></div>
+<div id="cursorDot" aria-hidden="true"></div>
+<div id="cursorRing" aria-hidden="true"><span class="cursor-label"></span></div>
+
 
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="scroll-progress"></div>
@@ -52,11 +70,15 @@
 <main id="main">
 
 <!-- ===== HERO ===== -->
-<section id="home">
+<section id="home" class="v7-hero">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="v7-hero-mesh" aria-hidden="true"></div>
+  <div class="v7-noise" aria-hidden="true"></div>
   <div class="hero-inner">
     <div class="hero-left">
-      <p class="hero-greeting"><span class="hero-greeting-dot"></span> Available for new projects</p>
-      <h1 class="hero-title">I build fast, clean websites that turn visitors into customers.</h1>
+      <p class="hero-greeting v7-availability"><span class="hero-greeting-dot"></span> Available for new projects</p>
+      <h1 class="hero-title v7-giant"><span class="v7-word">I</span> <span class="v7-word">build</span> <span class="v7-word">fast,</span> <span class="v7-word">clean</span> <span class="v7-word">websites</span> <span class="v7-word">that</span> <span class="v7-word">turn</span> <span class="v7-word">visitors</span> <span class="v7-word">into</span> <span class="v7-word">customers.</span></h1>
+      <p class="role-rotator"><span class="role-prefix">Specialising in</span> <span class="role-rotator-text">Landing pages that convert</span></p>
       <p class="hero-desc">
         I’m Moamen Fathy, a frontend developer. I design and build landing pages,
         business websites and small web apps that look sharp on every device and
@@ -72,11 +94,17 @@
         <li><i class="fa-solid fa-circle-check"></i> ITI-trained developer</li>
         <li><i class="fa-solid fa-circle-check"></i> Remote, worldwide</li>
       </ul>
+      <div class="proof-strip reveal" data-delay="5">
+        <span class="proof-item"><i class="fa-solid fa-star"></i> <strong>5-star</strong> verified Khamsat review</span>
+        <span class="proof-item"><i class="fa-solid fa-graduation-cap"></i> <strong>ITI</strong> Angular · 144 hours</span>
+        <span class="proof-item"><i class="fa-solid fa-cash-register"></i> POS running in a <strong>real shop</strong></span>
+        <span class="proof-item"><i class="fa-solid fa-clock"></i> Replies within <strong>24 hours</strong></span>
+      </div>
     </div>
 
     <div class="hero-right">
-      <figure class="profile-card">
-        <img src="protofolio.webp" alt="Portrait of Moamen Fathy" width="800" height="1066" fetchpriority="high">
+      <figure class="profile-card v73-cutout">
+        <img src="protofolio-cutout.webp" alt="Portrait of Moamen Fathy" width="887" height="1072" fetchpriority="high">
         <figcaption>
           <strong>Moamen Fathy</strong>
           <span>Frontend Developer · Egypt</span>
@@ -89,7 +117,85 @@
       </div>
     </div>
   </div>
+  <a class="v7-scroll-indicator" href="#services" aria-label="Scroll down"><span class="v7-scroll-dot"></span></a>
 </section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span><i class="fa-solid fa-star"></i> Angular</span><span><i class="fa-solid fa-star"></i> HTML5 &amp; CSS3</span><span><i class="fa-solid fa-star"></i> JavaScript ES6+</span><span><i class="fa-solid fa-star"></i> Responsive Design</span><span><i class="fa-solid fa-star"></i> Landing Pages</span><span><i class="fa-solid fa-star"></i> Business Websites</span><span><i class="fa-solid fa-star"></i> POS Systems</span><span><i class="fa-solid fa-star"></i> Booking Systems</span><span><i class="fa-solid fa-star"></i> UI Design</span><span><i class="fa-solid fa-star"></i> Figma</span>
+    <span><i class="fa-solid fa-star"></i> Angular</span><span><i class="fa-solid fa-star"></i> HTML5 &amp; CSS3</span><span><i class="fa-solid fa-star"></i> JavaScript ES6+</span><span><i class="fa-solid fa-star"></i> Responsive Design</span><span><i class="fa-solid fa-star"></i> Landing Pages</span><span><i class="fa-solid fa-star"></i> Business Websites</span><span><i class="fa-solid fa-star"></i> POS Systems</span><span><i class="fa-solid fa-star"></i> Booking Systems</span><span><i class="fa-solid fa-star"></i> UI Design</span><span><i class="fa-solid fa-star"></i> Figma</span>
+  </div>
+</div>
+
+<!-- ===== BENTO ===== -->
+<!-- <section id="bento" class="v7-bento">
+  <div class="section-head">
+    <p class="section-tag reveal">At a glance</p>
+    <h2 class="section-title reveal" data-delay="1">Everything about me, in one grid</h2>
+  </div>
+  <div class="bento-grid">
+    <div class="bento-tile tile-lg reveal" data-delay="1">
+      <img class="v73-tile-cutout" src="protofolio-cutout.webp" alt="Portrait of Moamen Fathy" width="200" height="242" loading="lazy" decoding="async">
+      <h3>Moamen Fathy</h3>
+      <p>I’m a frontend developer based in Egypt, working with clients remotely.</p>
+      <a href="#about">More about me <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="bento-tile reveal" data-delay="2">
+      <h3>By the numbers</h3>
+      <div class="hero-stats">
+        <div class="stat-item"><span class="stat-num" data-target="5" data-suffix="">0</span><span class="stat-label">Live projects</span></div>
+        <div class="stat-item"><span class="stat-num" data-target="144" data-suffix="h">0</span><span class="stat-label">ITI Angular training</span></div>
+        <div class="stat-item"><span class="stat-num" data-target="5" data-suffix="★">0</span><span class="stat-label">Khamsat review</span></div>
+      </div>
+    </div>
+    <div class="bento-tile tile-wide reveal" data-delay="3">
+      <h3>Services</h3>
+      <ul>
+        <li>Landing pages <span>From $20</span></li>
+        <li>Business websites <span>From $40</span></li>
+        <li>Website redesign <span>From $20</span></li>
+        <li>UI design <span>From $20</span></li>
+      </ul>
+      <a href="services.html">See all services <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="bento-tile reveal" data-delay="4">
+      <h3><span class="hero-greeting-dot"></span> Available for new projects</h3>
+      <p>Replies within 24 hours. Egypt, working remotely worldwide.</p>
+    </div>
+    <div class="bento-tile reveal" data-delay="5">
+      <h3>Cafe Manager</h3>
+      <p>Flagship POS system running 100% offline in a real shop — one-time purchase, no subscription.</p>
+      <a href="case-study.html">Read the case study <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="bento-tile tile-wide reveal" data-delay="6">
+      <h3>Tech stack</h3>
+      <div class="tools-grid">
+        <div class="tool-pill"><i class="fa-brands fa-angular"></i> Angular</div>
+        <div class="tool-pill"><i class="fa-brands fa-html5"></i> HTML5</div>
+        <div class="tool-pill"><i class="fa-brands fa-css3-alt"></i> CSS3</div>
+        <div class="tool-pill"><i class="fa-brands fa-js"></i> JavaScript</div>
+        <div class="tool-pill"><i class="fa-brands fa-bootstrap"></i> Bootstrap</div>
+        <div class="tool-pill"><i class="fa-solid fa-pen-nib"></i> Figma</div>
+        <div class="tool-pill"><i class="fa-brands fa-git-alt"></i> Git</div>
+      </div>
+    </div>
+    <div class="bento-tile reveal" data-delay="7">
+      <h3>Find me online</h3>
+      <div class="contact-socials">
+        <a href="https://github.com/Moamenomar978" target="_blank" rel="noopener" class="contact-social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/moamen-fathy-67161a352/" target="_blank" rel="noopener" class="contact-social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://khamsat.com/user/moamenomar10" target="_blank" rel="noopener" class="contact-social-btn" aria-label="Khamsat profile" title="Khamsat"><i class="fa-solid fa-store"></i></a>
+        <a href="https://www.instagram.com/moamen_omar10/" target="_blank" rel="noopener" class="contact-social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://wa.me/201224234925" target="_blank" rel="noopener" class="contact-social-btn" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="bento-tile reveal" data-delay="8">
+      <h3>Start your project</h3>
+      <p>Tell me what you need and I’ll send a clear scope and price, usually within a day.</p>
+      <a href="#contact" class="btn btn-primary">Get a free quote</a>
+    </div>
+  </div>
+</section> -->
 
 <!-- ===== SERVICES ===== -->
 <section id="services" class="band">
@@ -129,31 +235,36 @@
 </section>
 
 <!-- ===== PROJECTS ===== -->
-<section id="projects">
+<section id="projects" class="v72-work">
+  <div class="v72-work-head">
   <div class="section-head">
     <p class="section-tag reveal">Selected work</p>
     <h2 class="section-title reveal" data-delay="1">Live projects you can open and try</h2>
     <p class="section-sub reveal" data-delay="2">Every project below is live. Click through and use it like a real visitor would.</p>
   </div>
+  </div>
 
   <div class="project-filters reveal" data-delay="3" role="group" aria-label="Filter projects">
+    <span class="v72-filter-label" aria-hidden="true">Selected work</span>
     <button class="filter-btn active" data-filter="all">All</button>
     <button class="filter-btn" data-filter="landing">Landing pages</button>
     <button class="filter-btn" data-filter="ecommerce">E-commerce</button>
     <button class="filter-btn" data-filter="webapp">Web apps</button>
   </div>
 
-  <div class="projects-grid">
+  <div class="v7-hscroll-wrap"><div class="v7-hscroll-track v72-editorial">
 
-    <article class="project-card reveal" data-delay="1" data-category="ecommerce">
+    <article class="project-card v7-card flagship reveal" data-delay="1" data-category="ecommerce">
       <a class="project-img" href="https://moamenomar978.github.io/Cafe-Manager/" target="_blank" rel="noopener" aria-label="Open Cafe Manager live">
-        <img src="project4.webp" alt="Cafe Manager point-of-sale dashboard" width="1280" height="776" loading="lazy">
+        <img src="project4.webp" alt="Cafe Manager point-of-sale dashboard" width="1280" height="714" loading="lazy" decoding="async">
         <span class="project-img-overlay"><span class="proj-link-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
       </a>
       <div class="project-body">
         <div class="project-tags"><span class="project-tag">Desktop app</span><span class="project-tag">POS system</span><a class="project-tag project-tag-review" href="https://khamsat.com/user/moamenomar10/reviews/1152641" target="_blank" rel="noopener"><i class="fa-solid fa-star"></i> 5-star client review</a></div>
         <h3 class="project-name">Cafe Manager</h3>
         <p class="project-desc">A complete Arabic cashier and point-of-sale system for cafes, restaurants, bakeries and shops. The full version installs once on the cashier PC and works offline, with no subscription. The live demo runs in your browser.</p>
+        <span class="flagship-badge"><i class="fa-solid fa-crown"></i> Flagship case study</span>
+        <ul class="case-meta"><li><b>Problem</b> Shops lose profit to cashier mistakes, missing stock and monthly subscription fees.</li><li><b>My role</b> Built the complete POS: sales, inventory, reports, staff permissions and backups.</li><li><b>Result</b> Runs 100% offline in a real shop today — one-time purchase, no subscription.</li></ul>
         <a class="project-case" href="case-study.html">Read the case study <i class="fa-solid fa-arrow-right"></i></a>
         <div class="project-footer">
           <div class="project-stack"><div class="stack-icon" title="HTML5"><i class="fa-brands fa-html5"></i></div><div class="stack-icon" title="CSS3"><i class="fa-brands fa-css3-alt"></i></div><div class="stack-icon" title="JavaScript"><i class="fa-brands fa-js"></i></div></div>
@@ -162,9 +273,9 @@
       </div>
     </article>
 
-    <article class="project-card reveal" data-delay="2" data-category="webapp">
+    <article class="project-card v7-card reveal" data-delay="2" data-category="webapp">
       <a class="project-img" href="https://moamenomar978.github.io/Flex_Zone/" target="_blank" rel="noopener" aria-label="Open Lara Beauty live">
-        <img src="project6.webp" alt="Lara Beauty appointment booking website" width="1280" height="719" loading="lazy">
+        <img src="project6.webp" alt="Lara Beauty appointment booking website" width="1280" height="719" loading="lazy" decoding="async">
         <span class="project-img-overlay"><span class="proj-link-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
       </a>
       <div class="project-body">
@@ -175,6 +286,7 @@
           Authentication and Authorization System
           User registration and login with data validation
           Route Guards for page protection,</p>
+        <ul class="case-meta"><li><b>Problem</b> Gyms and trainers need one platform for members, plans and progress.</li><li><b>My role</b> Built the full platform: auth with route guards, classes, plans and dashboards.</li><li><b>Result</b> A live, reusable system that adapts to health, education or booking concepts.</li></ul>
         <div class="project-footer">
           <div class="project-stack">
             <div class="stack-icon" title="HTML5">
@@ -195,15 +307,16 @@
       </div>
     </article>
 
-    <article class="project-card reveal" data-delay="3" data-category="webapp">
+    <article class="project-card v7-card reveal" data-delay="3" data-category="webapp">
       <a class="project-img" href="https://moamenomar978.github.io/lara-beauty/#/home" target="_blank" rel="noopener" aria-label="Open Lara Beauty live">
-        <img src="project5.webp" alt="Lara Beauty appointment booking website" width="1280" height="719" loading="lazy">
+        <img src="project5.webp" alt="Lara Beauty appointment booking website" width="1280" height="719" loading="lazy" decoding="async">
         <span class="project-img-overlay"><span class="proj-link-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
       </a>
       <div class="project-body">
         <div class="project-tags"><span class="project-tag">Web app</span><span class="project-tag">Booking system</span></div>
         <h3 class="project-name">Lara Beauty</h3>
         <p class="project-desc">I build custom online booking systems for salons, spas, and clinics. Clients book real available slots in 4 steps, you manage everything from one dashboard, and a built-in AI assistant answers their questions around the clock. Available in Arabic and English.</p>
+        <ul class="case-meta"><li><b>Problem</b> Salons lose bookings to phone calls and double-booked slots.</li><li><b>My role</b> Built a 4-step booking flow with a management dashboard and an AI assistant.</li><li><b>Result</b> Clients book real available slots in Arabic or English, any time.</li></ul>
         <div class="project-footer">
           <div class="project-stack"><div class="stack-icon" title="HTML5"><i class="fa-brands fa-html5"></i></div><div class="stack-icon" title="CSS3"><i class="fa-brands fa-css3-alt"></i></div><div class="stack-icon" title="JavaScript"><i class="fa-brands fa-js"></i></div>
           <div class="stack-icon" title="Angular">
@@ -215,15 +328,16 @@
       </div>
     </article>
 
-    <article class="project-card reveal" data-delay="4" data-category="landing">
+    <article class="project-card v7-card reveal" data-delay="4" data-category="landing">
       <a class="project-img" href="https://moamenomar978.github.io/restaurant/" target="_blank" rel="noopener" aria-label="Open Eduplatform live">
-        <img src="project7.webp" alt="Eduplatform education landing page" width="1280" height="717" loading="lazy">
+        <img src="project7.webp" alt="Jamr restaurant landing page" width="1280" height="726" loading="lazy" decoding="async">
         <span class="project-img-overlay"><span class="proj-link-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
       </a>
       <div class="project-body">
         <div class="project-tags"><span class="project-tag">Landing page</span><span class="project-tag">Restaurant</span></div>
         <h3 class="project-name">jamr-restaurant</h3>
         <p class="project-desc">A modern and responsive restaurant landing page featuring an attractive hero section, restaurant overview, food menu, special offers, customer reviews, image gallery, and contact information. Designed with an elegant UI, smooth animations, and a user-friendly experience to attract customers and encourage online orders. </p>
+        <ul class="case-meta"><li><b>Problem</b> Restaurants need a page that turns visitors into orders.</li><li><b>My role</b> Designed and built the landing page: menu, offers, reviews and gallery.</li><li><b>Result</b> An elegant, fast page built to encourage online orders.</li></ul>
         <div class="project-footer">
           <div class="project-stack"><div class="stack-icon" title="HTML5"><i class="fa-brands fa-html5"></i></div><div class="stack-icon" title="CSS3"><i class="fa-brands fa-css3-alt"></i></div><div class="stack-icon" title="JavaScript"><i class="fa-brands fa-js"></i></div>
           <div class="stack-icon" title="Angular"><i class="fa-brands fa-angular"></i>
@@ -234,15 +348,16 @@
       </div>
     </article>
 
-    <article class="project-card reveal" data-delay="5" data-category="ecommerce">
+    <article class="project-card v7-card reveal" data-delay="5" data-category="ecommerce">
       <a class="project-img" href="https://moamenomar978.github.io/LUXE-STORE/" target="_blank" rel="noopener" aria-label="Open LUXE Store live">
-        <img src="project2.webp" alt="LUXE fashion store homepage" width="1280" height="717" loading="lazy">
+        <img src="project2.webp" alt="LUXE fashion store homepage" width="1280" height="717" loading="lazy" decoding="async">
         <span class="project-img-overlay"><span class="proj-link-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
       </a>
       <div class="project-body">
         <div class="project-tags"><span class="project-tag">E-commerce</span><span class="project-tag">Fashion</span></div>
         <h3 class="project-name">LUXE Store</h3>
         <p class="project-desc">A premium storefront for a luxury fashion brand with product galleries, cart interactions and an elegant dark look.</p>
+        <ul class="case-meta"><li><b>Problem</b> A luxury brand needs a storefront that feels premium.</li><li><b>My role</b> Built the storefront UI with galleries and cart interactions.</li><li><b>Result</b> A dark, elegant shop front that matches the brand.</li></ul>
         <div class="project-footer">
           <div class="project-stack"><div class="stack-icon" title="HTML5"><i class="fa-brands fa-html5"></i></div><div class="stack-icon" title="CSS3"><i class="fa-brands fa-css3-alt"></i></div><div class="stack-icon" title="JavaScript"><i class="fa-brands fa-js"></i></div></div>
           <a href="https://moamenomar978.github.io/LUXE-STORE/" target="_blank" rel="noopener" class="project-visit">Open live <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
@@ -250,15 +365,16 @@
       </div>
     </article>
 
-    <article class="project-card reveal" data-delay="6" data-category="ecommerce">
+    <article class="project-card v7-card reveal" data-delay="6" data-category="ecommerce">
       <a class="project-img" href="https://moamenomar978.github.io/volt-techstore/" target="_blank" rel="noopener" aria-label="Open Volt Tech Store live">
-        <img src="project3.webp" alt="Volt Tech Store electronics shop" width="1280" height="717" loading="lazy">
+        <img src="project3.webp" alt="Volt Tech Store electronics shop" width="1280" height="717" loading="lazy" decoding="async">
         <span class="project-img-overlay"><span class="proj-link-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
       </a>
       <div class="project-body">
         <div class="project-tags"><span class="project-tag">E-commerce</span><span class="project-tag">Electronics</span></div>
         <h3 class="project-name">Volt Tech Store</h3>
         <p class="project-desc">An electronics shop front-end with product filtering, an interactive cart and a bold, modern visual identity.</p>
+        <ul class="case-meta"><li><b>Problem</b> Electronics shoppers need to filter and compare fast.</li><li><b>My role</b> Built product filtering and an interactive cart with a bold identity.</li><li><b>Result</b> A modern shop front where finding a product takes seconds.</li></ul>
         <div class="project-footer">
           <div class="project-stack"><div class="stack-icon" title="HTML5"><i class="fa-brands fa-html5"></i></div><div class="stack-icon" title="CSS3"><i class="fa-brands fa-css3-alt"></i></div><div class="stack-icon" title="JavaScript"><i class="fa-brands fa-js"></i></div></div>
           <a href="https://moamenomar978.github.io/volt-techstore/" target="_blank" rel="noopener" class="project-visit">Open live <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
@@ -266,15 +382,16 @@
       </div>
     </article>
 
-    <article class="project-card reveal" data-delay="7" data-category="landing">
+    <article class="project-card v7-card reveal" data-delay="7" data-category="landing">
       <a class="project-img" href="https://moamenomar978.github.io/Eduplatform-landing/" target="_blank" rel="noopener" aria-label="Open Eduplatform live">
-        <img src="project1.webp" alt="Eduplatform education landing page" width="1280" height="717" loading="lazy">
+        <img src="project1.webp" alt="Eduplatform education landing page" width="1280" height="717" loading="lazy" decoding="async">
         <span class="project-img-overlay"><span class="proj-link-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
       </a>
       <div class="project-body">
         <div class="project-tags"><span class="project-tag">Landing page</span><span class="project-tag">Education</span></div>
         <h3 class="project-name">Eduplatform</h3>
         <p class="project-desc">A responsive landing page for an online learning platform: clear layout, smooth animation and a strong call to action.</p>
+        <ul class="case-meta"><li><b>Problem</b> An education platform needs sign-ups, not just visits.</li><li><b>My role</b> Built a responsive landing page with a strong call to action.</li><li><b>Result</b> A clear, animated page focused on one goal: enrollment.</li></ul>
         <div class="project-footer">
           <div class="project-stack"><div class="stack-icon" title="HTML5"><i class="fa-brands fa-html5"></i></div><div class="stack-icon" title="CSS3"><i class="fa-brands fa-css3-alt"></i></div><div class="stack-icon" title="JavaScript"><i class="fa-brands fa-js"></i></div></div>
           <a href="https://moamenomar978.github.io/Eduplatform-landing/" target="_blank" rel="noopener" class="project-visit">Open live <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
@@ -283,13 +400,13 @@
     </article>
 
 
-    <a class="project-card project-cta reveal" data-delay="6" data-category="cta" href="#contact">
+    <a class="project-card v7-card project-cta reveal" data-delay="6" data-category="cta" href="#contact">
       <h3 class="project-name">Your project could be next</h3>
       <p class="project-desc">Tell me what you need and I’ll send a clear scope and price, usually within a day.</p>
       <span class="btn btn-primary">Start a project</span>
     </a>
 
-  </div>
+  </div></div>
 </section>
 
 <!-- ===== PROCESS ===== -->
@@ -299,6 +416,7 @@
     <h2 class="section-title reveal" data-delay="1">From first message to launch in four steps</h2>
   </div>
   <ol class="steps">
+    <div class="v7-progress-line" aria-hidden="true"></div>
     <li class="step reveal" data-delay="1"><span class="step-n">1</span><h3>Tell me what you need</h3><p>Send a message or chat on WhatsApp. I ask a few questions about your goals, content and deadline.</p></li>
     <li class="step reveal" data-delay="2"><span class="step-n">2</span><h3>Get a scope and price</h3><p>You receive a written plan with what’s included, the timeline and a fixed price before work starts.</p></li>
     <li class="step reveal" data-delay="3"><span class="step-n">3</span><h3>Design and build</h3><p>I build the site and share progress so you can review and request changes along the way.</p></li>
@@ -530,5 +648,9 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
 <script src="script.js"></script>
+<script defer src="vendor/gsap.min.js"></script>
+<script defer src="vendor/ScrollTrigger.min.js"></script>
+<script defer src="vendor/lenis.min.js"></script>
+<script defer src="animations.js"></script>
 </body>
 </html>

@@ -6,6 +6,10 @@
   <title>السيرة الذاتية | مؤمن فتحي — مطوّر واجهات أمامية</title>
   <meta name="description" content="السيرة الذاتية لمؤمن فتحي، مطوّر واجهات أمامية متخصص في HTML وCSS وJavaScript وخريج تدريب Angular في ITI.">
   <meta name="theme-color" content="#0b1118">
+  <meta name="robots" content="index, follow">
+  <!-- TODO: replace your-domain.com with your real domain, then uncomment:
+  <link rel="canonical" href="https://your-domain.com/cv-ar.html">
+  <meta property="og:url" content="https://your-domain.com/cv-ar.html"> -->
   <meta property="og:title" content="السيرة الذاتية | مؤمن فتحي — مطوّر واجهات أمامية">
   <meta property="og:description" content="السيرة الذاتية لمؤمن فتحي، مطوّر واجهات أمامية متخصص في HTML وCSS وJavaScript وخريج تدريب Angular في ITI.">
   <meta property="og:type" content="website">
@@ -21,7 +25,19 @@
   <link rel="stylesheet" href="style.css">
   <noscript><style>.reveal,.reveal-left,.reveal-right,.skills-tools .tool-pill,.skills-tools .soft-pill{opacity:1!important;transform:none!important}</style></noscript>
 </head>
-<body>
+<body class="v7">
+<div id="preloader" role="status" aria-label="Loading">
+  <div class="preloader-inner">
+    <span class="preloader-logo">M</span>
+    <div class="preloader-track"><div class="preloader-bar"></div></div>
+    <p class="preloader-pct">0%</p>
+    <p class="preloader-name">مؤمن فتحي</p>
+  </div>
+</div>
+<div id="pageOverlay" aria-hidden="true"><span class="overlay-mark">M</span></div>
+<div id="cursorDot" aria-hidden="true"></div>
+<div id="cursorRing" aria-hidden="true"><span class="cursor-label"></span></div>
+
 <a class="skip-link" href="#main">انتقل إلى المحتوى</a>
 <div class="scroll-progress"></div>
 <nav class="nav" id="navbar" aria-label="القائمة الرئيسية">
@@ -45,10 +61,10 @@
 </nav>
 
 <main id="main">
-<div class="cv-page-hero">
+<div class="cv-page-hero"><div class="v7-hero-mesh" aria-hidden="true"></div>
   <div>
     <p class="section-tag">السيرة الذاتية</p>
-    <h1 class="cv-hero-name">مؤمن فتحي</h1>
+    <h1 class="cv-hero-name v7-giant"><span class="v7-word">مؤمن</span> <span class="v7-word">فتحي</span></h1>
     <p class="cv-hero-role">مطوّر واجهات أمامية</p>
     <p class="cv-hero-desc">شغوف ببناء مواقع حديثة ومتجاوبة وتفاعلية بكود نظيف وواجهات جميلة وتجربة استخدام سلسة.</p>
     <div class="cv-hero-btns">
@@ -185,5 +201,9 @@
 <button class="back-to-top" id="backToTop" aria-label="العودة للأعلى"><i class="fa-solid fa-arrow-up"></i></button>
 
 <script src="script.js"></script>
+<script defer src="vendor/gsap.min.js"></script>
+<script defer src="vendor/ScrollTrigger.min.js"></script>
+<script defer src="vendor/lenis.min.js"></script>
+<script defer src="animations.js"></script>
 </body>
 </html>

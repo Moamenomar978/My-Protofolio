@@ -1,3 +1,11 @@
+/* ================================================================
+   Moamen Fathy — Portfolio stylesheet (single merged file, V7.3)
+   Part 1: base styles (formerly style.css)
+   Part 2: V7 design system overrides (formerly v7.css) — appended
+   after Part 1 in the original cascade order, so rendering is
+   identical to the two-file setup.
+   ================================================================ */
+
 /* =============================================
    VARIABLES & RESET  —  "Ink & Amber" palette
    ============================================= */
@@ -7,7 +15,6 @@
   --bg2:        #101822;   /* raised surface */
   --bg3:        #182331;   /* inset / tracks */
   --card:       #131d29;
-
   --border:     rgba(232,238,246,.09);
   --border-h:   rgba(240,180,76,.50);
   --accent:       #f0b44c; /* amber */
@@ -1510,11 +1517,10 @@ body.light-mode #home { background: radial-gradient(900px 420px at 85% -10%, rgb
   .pricing-note { padding: 0 6% 8px; }
 }
 
-/* ---- Reduced motion ---- */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  .reveal, .reveal-left, .reveal-right { opacity: 1 !important; transform: none !important; }
-}
+/* ---- Motion off (V7.1: scoped to the Motion toggle, NOT the OS
+   prefers-reduced-motion setting — animations are ON by default) ---- */
+body.motion-off *, body.motion-off *::before, body.motion-off *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+body.motion-off .reveal, body.motion-off .reveal-left, body.motion-off .reveal-right { opacity: 1 !important; transform: none !important; }
 @media print { .wa-float, .nav-cta { display: none !important; } }
 .profile-card img { height: auto; max-height: 520px; }
 .hero-title { max-width: 15em; }
@@ -1809,8 +1815,2108 @@ section[id], main > div[id] { scroll-margin-top: 76px; }
 .cs-cta .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 @media (max-width: 800px) { .roles { grid-template-columns: 1fr; } .cs-hero { padding: 120px 6% 56px; } .cs-sec { padding: 64px 6%; } .cs-cta { margin: 0 6% 70px; padding: 32px 22px; } }
 
-/* Safety net: anything that fades in via animation must stay visible when motion is reduced */
-@media (prefers-reduced-motion: reduce) {
-  .skills-tools .tool-pill, .skills-tools .soft-pill, .perm, .hero-left > *, .profile-card, .hero-stats,
-  .hero-title .w > span, .project-card, .nav-links a { opacity: 1 !important; transform: none !important; animation: none !important; }
+/* Safety net: anything that fades in via animation must stay visible when motion is off (V7.1: toggle-scoped) */
+body.motion-off .skills-tools .tool-pill, body.motion-off .skills-tools .soft-pill, body.motion-off .perm, body.motion-off .hero-left > *, body.motion-off .profile-card, body.motion-off .hero-stats,
+body.motion-off .hero-title .w > span, body.motion-off .project-card, body.motion-off .nav-links a { opacity: 1 !important; transform: none !important; animation: none !important; }
+
+/* =====================================================================
+   V6 — CINEMATIC MOTION LAYER (GSAP + Lenis + canvas hero)
+   Progressive enhancement: nothing here hides content without JS.
+   ===================================================================== */
+
+/* ---- Preloader ---- */
+#preloader {
+  position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center;
+  background: var(--bg); transition: opacity .5s ease, visibility .5s;
+  animation: preloaderFailsafe .6s ease 1.6s forwards; /* CSS-only failsafe if JS never runs */
+}
+@keyframes preloaderFailsafe { to { opacity: 0; visibility: hidden; } }
+#preloader.preloader-done { opacity: 0; visibility: hidden; pointer-events: none; }
+.preloader-inner { text-align: center; width: min(280px, 70vw); }
+.preloader-logo {
+  font-family: var(--font-display); font-size: 44px; font-weight: 800; color: var(--accent);
+  display: inline-grid; place-items: center; width: 72px; height: 72px; border-radius: 18px;
+  border: 1px solid var(--border-h); margin-bottom: 22px; animation: preloaderPulse 1.2s ease-in-out infinite;
+}
+@keyframes preloaderPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.preloader-track { height: 3px; border-radius: 3px; background: var(--bg3); overflow: hidden; }
+.preloader-bar { height: 100%; width: 100%; background: linear-gradient(90deg, var(--accent-dark), var(--accent)); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+[dir="rtl"] .preloader-bar { transform-origin: right; }
+.preloader-pct { margin-top: 12px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.preloader-name { margin-top: 6px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted2); }
+
+/* ---- Page transition overlay ---- */
+#pageOverlay {
+  position: fixed; inset: 0; z-index: 9998; background: var(--bg); pointer-events: none;
+  transform: translateY(0); transition: transform .55s cubic-bezier(.76,0,.24,1);
+}
+#pageOverlay.overlay-out { transform: translateY(-100%); }
+#pageOverlay.overlay-in { transform: translateY(0); transition-duration: .34s; }
+#pageOverlay .overlay-mark {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-family: var(--font-display); font-size: 40px; font-weight: 800; color: var(--accent); opacity: .9;
+}
+
+/* ---- Custom cursor (fine pointer only, added by JS) ---- */
+#cursorDot, #cursorRing { display: none; }
+html.has-cursor #cursorDot, html.has-cursor #cursorRing { display: flex; }
+html.has-cursor, html.has-cursor a, html.has-cursor button, html.has-cursor summary { cursor: none; }
+html.has-cursor input, html.has-cursor textarea, html.has-cursor select { cursor: auto; }
+#cursorDot {
+  position: fixed; top: 0; left: 0; z-index: 10001; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent); pointer-events: none;
+}
+#cursorRing {
+  position: fixed; top: 0; left: 0; z-index: 10001; width: 38px; height: 38px; border-radius: 50%;
+  border: 1.5px solid var(--accent); pointer-events: none; align-items: center; justify-content: center;
+  transition: width .25s ease, height .25s ease, background-color .25s ease, border-color .25s ease;
+}
+#cursorRing.cursor-hover { width: 56px; height: 56px; background: rgba(240,180,76,.12); }
+#cursorRing.cursor-down { width: 30px; height: 30px; }
+#cursorRing.cursor-label-on { width: 72px; height: 72px; background: var(--accent); border-color: var(--accent); }
+.cursor-label { font-size: 12px; font-weight: 700; color: var(--on-accent); opacity: 0; transition: opacity .2s; }
+#cursorRing.cursor-label-on .cursor-label { opacity: 1; }
+
+/* ---- Hero canvas + cinematic layers ---- */
+#heroCanvas { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .9; }
+#home::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(1000px 480px at 15% 110%, rgba(143,169,201,.10), transparent 60%);
+}
+.hero-title { font-size: clamp(40px, 5.6vw, 72px); }
+.role-rotator {
+  display: flex; align-items: center; gap: 10px; font-size: clamp(17px, 2vw, 21px);
+  font-weight: 600; color: var(--accent); margin-bottom: 18px; min-height: 1.5em;
+}
+.role-rotator .role-prefix { color: var(--muted); font-weight: 500; }
+.role-rotator-text { display: inline-block; transition: opacity .3s ease, transform .3s ease; }
+.role-rotator-text.role-out { opacity: 0; transform: translateY(-10px); }
+.role-rotator-text.role-in { animation: roleIn .45s cubic-bezier(.23,1,.32,1) both; }
+@keyframes roleIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.profile-card { will-change: transform; }
+.profile-card img { will-change: transform; }
+
+/* ---- Marquee ---- */
+.marquee {
+  overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  background: var(--bg2); padding: 16px 0; position: relative;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  display: flex; gap: 0; width: max-content; white-space: nowrap;
+  animation: marqueeMove 26s linear infinite;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-track span {
+  display: inline-flex; align-items: center; gap: 14px; padding: 0 22px;
+  font-family: var(--font-display); font-weight: 700; font-size: 15px; color: var(--muted);
+}
+.marquee-track span i { color: var(--accent); font-size: 12px; }
+@keyframes marqueeMove { to { transform: translateX(-50%); } }
+[dir="rtl"] .marquee-track { animation-name: marqueeMoveRtl; }
+@keyframes marqueeMoveRtl { to { transform: translateX(50%); } }
+
+/* ---- Proof strip ---- */
+.proof-strip {
+  display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px;
+}
+.proof-strip .proof-item {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 50px;
+  border: 1px solid var(--border); background: var(--card); font-size: 13px; font-weight: 600; color: var(--muted);
+}
+.proof-strip .proof-item i { color: var(--accent); }
+.proof-strip .proof-item strong { color: var(--text); }
+
+/* ---- Case-study meta inside project cards ---- */
+.case-meta { list-style: none; margin-top: 14px; display: flex; flex-direction: column; gap: 7px; }
+.case-meta li { font-size: 13px; color: var(--muted); line-height: 1.55; display: flex; gap: 9px; }
+.case-meta li b { color: var(--text); font-weight: 700; flex: none; }
+.case-meta li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-top: 7px; flex: none; }
+.flagship-badge {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .04em;
+  background: var(--accent); color: var(--on-accent); padding: 4px 11px; border-radius: 50px;
+}
+.project-card.flagship { border-color: var(--border-h); box-shadow: var(--glow); }
+
+/* ---- Tilt + spotlight cards ---- */
+.tilt-card { position: relative; transform-style: preserve-3d; will-change: transform; }
+.tilt-card::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(240,180,76,.13), transparent 45%);
+  opacity: 0; transition: opacity .3s ease;
+}
+.tilt-card:hover::before { opacity: 1; }
+body.light-mode .tilt-card::before { background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(168,101,10,.10), transparent 45%); }
+.project-card .project-img, .project-card .project-body { position: relative; z-index: 2; }
+
+/* ---- Theme ripple ---- */
+.theme-ripple { position: fixed; border-radius: 50%; pointer-events: none; z-index: 9997; }
+
+/* ---- Magnetic buttons keep smooth return ---- */
+.btn-primary, .btn-outline, .btn-whatsapp { will-change: transform; }
+
+/* ---- Image reveal masks start visible (GSAP sets the mask) ---- */
+.project-img { overflow: hidden; }
+
+/* ---- Contrast / focus polish ---- */
+.footer-copy { color: var(--muted); }
+.stat-label { color: var(--muted); }
+.form-group select:focus-visible, .form-group input:focus-visible, .form-group textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---- Motion off: kill V6 motion, keep everything visible (V7.1: toggle-scoped) ---- */
+body.motion-off #preloader { display: none !important; }
+body.motion-off #pageOverlay { display: none !important; }
+body.motion-off #cursorDot, body.motion-off #cursorRing { display: none !important; }
+html.motion-off.has-cursor, html.motion-off.has-cursor a, html.motion-off.has-cursor button { cursor: auto !important; }
+body.motion-off .marquee-track { animation: none !important; }
+body.motion-off .role-rotator-text { transition: none !important; animation: none !important; }
+body.motion-off .tilt-card { transform: none !important; }
+body.motion-off .theme-ripple { display: none !important; }
+@media print {
+  #preloader, #pageOverlay, #cursorDot, #cursorRing, #heroCanvas, .marquee, .theme-ripple { display: none !important; }
+}
+
+
+/* ================================================================
+   PART 2 — V7 DESIGN SYSTEM (formerly v7.css, merged in V7.3)
+   ================================================================ */
+
+/* =====================================================================
+   V7 — RADICAL DESIGN SYSTEM  (Moamen Fathy portfolio)
+   ---------------------------------------------------------------------
+   Loads AFTER style.css on every page. <body> carries class "v7".
+   Everything here is scoped under body.v7 so V3–V6 stay intact if the
+   class is removed. Theme follows the existing system exactly:
+   dark is the default, light mode is body.light-mode (no data-theme).
+
+   JS contract (all optional — the page is fully visible without JS):
+     --mx / --my        spotlight position on .bento-tile / .tilt-card
+     --progress         0..1 scroll progress for .v7-progress-line
+     --i                stagger index on .v7-char / reveal items
+     .v7-hero-mesh      hero gradient-mesh layer (CSS fallback exists)
+     .v7-hscroll-track  horizontal project track (desktop ≥1024px)
+     #motionToggle      toggles body.motion-off
+     body.motion-off    kills every animation/transition + canvas
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. DESIGN TOKENS
+   ===================================================================== */
+body.v7 {
+  /* --- palette (dark premium default, ink & amber evolved) --- */
+  --v7-bg:            #070c12;
+  --v7-bg-2:          #0b1118;
+  --v7-surface:       rgba(19, 29, 41, .55);          /* glass fill */
+  --v7-surface-solid: #101a26;                        /* gradient-border inner fill */
+  --v7-surface-hi:    rgba(255, 255, 255, .06);
+  --v7-border:        rgba(232, 238, 246, .10);
+  --v7-border-hi:     rgba(240, 180, 76, .55);
+  --v7-text:          var(--text);
+  --v7-muted:         var(--muted);
+  --v7-accent:        #f0b44c;
+  --v7-accent-2:      #ff8a3d;
+  --v7-accent-3:      #f97316;
+  --v7-steel:         #8fa9c9;
+  --v7-green:         #3ecf8e;
+  --v7-on-accent:     #1a1304;
+
+  /* --- signature gradients --- */
+  --v7-glow:          linear-gradient(120deg, #f7cf86 0%, #f0b44c 35%, #ff8a3d 70%, #f97316 100%);
+  --v7-glow-soft:     linear-gradient(120deg, rgba(240,180,76,.18), rgba(255,138,61,.10));
+  --v7-border-grad:   linear-gradient(140deg, rgba(240,180,76,.65), rgba(255,138,61,.25) 45%, rgba(143,169,201,.35));
+  --v7-text-grad:     linear-gradient(100deg, #f7cf86 0%, #f0b44c 40%, #ff8a3d 80%, #f97316 100%);
+
+  /* --- shape & depth --- */
+  --v7-radius:        24px;
+  --v7-radius-sm:     16px;
+  --v7-radius-lg:     32px;
+  --v7-shadow:        0 24px 60px rgba(0, 0, 0, .45);
+  --v7-shadow-glow:   0 0 0 1px rgba(240,180,76,.22), 0 24px 70px rgba(240,180,76,.14), 0 30px 80px rgba(0,0,0,.5);
+  --v7-blur:          blur(18px) saturate(160%);
+
+  /* --- type scale (fluid; V7.3 balanced so hero content fits above the fold) --- */
+  --v7-fs-giant:      clamp(2.4rem, 5.5vw, 4.75rem);
+  --v7-fs-display:    clamp(2rem, 4vw, 3.25rem);
+  --v7-fs-h2:         clamp(1.75rem, 3.2vw, 2.5rem);
+  --v7-fs-h3:         clamp(1.25rem, 2vw, 1.6rem);
+  --v7-fs-lead:       clamp(1.05rem, 1.6vw, 1.25rem);
+  --v7-fs-body:       1rem;
+  --v7-fs-small:      .875rem;
+  --v7-fs-micro:      .75rem;
+
+  /* --- motion --- */
+  --v7-ease:          cubic-bezier(.23, 1, .32, 1);
+  --v7-ease-spring:   cubic-bezier(.34, 1.4, .4, 1);
+  --v7-t-fast:        180ms var(--v7-ease);
+  --v7-t:             300ms var(--v7-ease);
+  --v7-t-slow:        600ms var(--v7-ease);
+
+  /* --- fonts (LTR vars were never defined in style.css; define here) --- */
+  --font-sans:        'Inter', system-ui, 'Segoe UI', Tahoma, sans-serif;
+  --font-display:     'Manrope', 'Inter', system-ui, 'Segoe UI', Tahoma, sans-serif;
+
+  background: var(--v7-bg);
+}
+
+/* Light theme — matches the existing body.light-mode switch exactly */
+body.v7.light-mode {
+  --v7-bg:            #f4f1ea;
+  --v7-bg-2:          #efece6;
+  --v7-surface:       rgba(255, 255, 255, .62);
+  --v7-surface-solid: #ffffff;
+  --v7-surface-hi:    rgba(15, 23, 42, .05);
+  --v7-border:        rgba(15, 23, 42, .10);
+  --v7-border-hi:     rgba(168, 101, 10, .55);
+  --v7-accent:        #a8650a;
+  --v7-accent-2:      #c2610c;
+  --v7-accent-3:      #d97706;
+  --v7-on-accent:     #ffffff;
+  --v7-glow:          linear-gradient(120deg, #c27a14 0%, #a8650a 40%, #c2610c 75%, #d97706 100%);
+  --v7-glow-soft:     linear-gradient(120deg, rgba(168,101,10,.14), rgba(194,97,12,.08));
+  --v7-border-grad:   linear-gradient(140deg, rgba(168,101,10,.55), rgba(194,97,12,.25) 45%, rgba(77,106,143,.30));
+  --v7-text-grad:     linear-gradient(100deg, #c27a14 0%, #a8650a 45%, #c2610c 85%);
+  --v7-shadow:        0 24px 60px rgba(15, 23, 42, .12);
+  --v7-shadow-glow:   0 0 0 1px rgba(168,101,10,.20), 0 24px 70px rgba(168,101,10,.12), 0 30px 80px rgba(15,23,42,.12);
+}
+
+/* Arabic keeps its own stack (style.css sets it on <html>; re-assert on body) */
+html[dir="rtl"] body.v7 {
+  --font-sans:    'IBM Plex Sans Arabic', 'Inter', system-ui, 'Segoe UI', Tahoma, sans-serif;
+  --font-display: 'IBM Plex Sans Arabic', 'Inter', system-ui, 'Segoe UI', Tahoma, sans-serif;
+}
+
+
+/* =====================================================================
+   2. BASE / TYPOGRAPHY UPGRADES
+   ===================================================================== */
+body.v7 {
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+body.v7 ::selection { background: var(--v7-accent); color: var(--v7-on-accent); }
+
+body.v7 h1, body.v7 h2, body.v7 h3, body.v7 h4 {
+  font-family: var(--font-display);
+  letter-spacing: -.02em;
+}
+html[dir="rtl"] body.v7 h1,
+html[dir="rtl"] body.v7 h2,
+html[dir="rtl"] body.v7 h3,
+html[dir="rtl"] body.v7 h4 { letter-spacing: 0; }
+
+/* Section chrome — bigger, tighter, gradient accents */
+body.v7 .section-head { max-width: 760px; margin-bottom: 56px; }
+body.v7 .section-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: var(--v7-fs-small); font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--v7-accent);
+  padding: 7px 16px; border-radius: 999px;
+  border: 1px solid var(--v7-border-hi);
+  background: var(--v7-glow-soft);
+  backdrop-filter: var(--v7-blur); -webkit-backdrop-filter: var(--v7-blur);
+}
+html[dir="rtl"] body.v7 .section-tag { letter-spacing: 0; text-transform: none; }
+body.v7 .section-title {
+  font-size: var(--v7-fs-h2); font-weight: 800; line-height: 1.08;
+  letter-spacing: -.025em; margin-top: 18px;
+}
+html[dir="rtl"] body.v7 .section-title { line-height: 1.35; letter-spacing: 0; }
+body.v7 .section-title .v7-grad,
+body.v7 .section-title span.v7-grad {
+  background: var(--v7-text-grad);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+body.v7 .section-sub { font-size: var(--v7-fs-lead); line-height: 1.75; max-width: 600px; }
+
+/* Utility: gradient text anywhere */
+body.v7 .v7-grad {
+  background: var(--v7-text-grad);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+
+/* Scroll progress bar picks up the signature gradient */
+body.v7 .scroll-progress {
+  height: 3px;
+  background: var(--v7-glow);
+  box-shadow: 0 0 12px rgba(240, 180, 76, .55);
+}
+
+/* Slim premium scrollbar */
+body.v7::-webkit-scrollbar { width: 10px; }
+body.v7::-webkit-scrollbar-track { background: var(--v7-bg-2); }
+body.v7::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--v7-accent), var(--v7-accent-3));
+  border-radius: 99px; border: 2px solid var(--v7-bg-2);
+}
+
+
+/* =====================================================================
+   3. NAV — glass, gradient logo mark, motion toggle
+   ===================================================================== */
+body.v7 .nav {
+  background: rgba(7, 12, 18, .55);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(90deg, transparent, rgba(240,180,76,.35), transparent) 1;
+}
+body.v7.light-mode .nav { background: rgba(244, 241, 234, .65); }
+body.v7 .nav.scrolled {
+  background: rgba(7, 12, 18, .82);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .35);
+}
+body.v7.light-mode .nav.scrolled {
+  background: rgba(244, 241, 234, .88);
+  box-shadow: 0 12px 40px rgba(15, 23, 42, .10);
+}
+
+body.v7 .logo a { font-weight: 800; letter-spacing: -.02em; }
+body.v7 .logo-mark {
+  width: 36px; height: 36px; border-radius: 11px;
+  background: var(--v7-glow);
+  color: var(--v7-on-accent);
+  box-shadow: 0 6px 20px rgba(240, 180, 76, .40), inset 0 1px 0 rgba(255,255,255,.35);
+  transition: transform var(--v7-t), box-shadow var(--v7-t);
+}
+body.v7 .logo a:hover .logo-mark {
+  transform: rotate(-6deg) scale(1.06);
+  box-shadow: 0 10px 28px rgba(240, 180, 76, .55), inset 0 1px 0 rgba(255,255,255,.35);
+}
+
+body.v7 .nav-links a {
+  border-radius: 999px; padding: 8px 16px;
+  transition: color var(--v7-t-fast), background-color var(--v7-t-fast);
+}
+body.v7 .nav-links a:hover,
+body.v7 .nav-links a.active-link {
+  color: var(--v7-text);
+  background: var(--v7-surface-hi);
+}
+body.v7 .nav-links a::after {
+  background: var(--v7-glow);
+  height: 2px; bottom: 4px; inset-inline: 16px;
+}
+
+body.v7 .theme-btn,
+body.v7 .menu-btn,
+body.v7 .lang-btn,
+body.v7 #motionToggle {
+  background: var(--v7-surface);
+  border: 1px solid var(--v7-border);
+  backdrop-filter: var(--v7-blur); -webkit-backdrop-filter: var(--v7-blur);
+  border-radius: 12px;
+  transition: transform var(--v7-t-fast), border-color var(--v7-t-fast), color var(--v7-t-fast), box-shadow var(--v7-t-fast);
+}
+body.v7 .theme-btn:hover,
+body.v7 .menu-btn:hover,
+body.v7 .lang-btn:hover,
+body.v7 #motionToggle:hover {
+  border-color: var(--v7-border-hi);
+  color: var(--v7-accent);
+  box-shadow: 0 0 0 4px rgba(240, 180, 76, .10), 0 8px 24px rgba(0,0,0,.25);
+  transform: translateY(-1px);
+}
+
+/* Motion toggle — pauses every animation on the page (JS toggles the class) */
+body.v7 #motionToggle {
+  width: 40px; height: 40px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 15px; cursor: pointer;
+}
+body.v7 #motionToggle .v7-motion-on  { display: inline-block; }
+body.v7 #motionToggle .v7-motion-off { display: none; }
+body.v7.motion-off #motionToggle {
+  color: var(--v7-accent);
+  border-color: var(--v7-border-hi);
+  background: var(--v7-glow-soft);
+}
+body.v7.motion-off #motionToggle .v7-motion-on  { display: none; }
+body.v7.motion-off #motionToggle .v7-motion-off { display: inline-block; }
+
+
+/* =====================================================================
+   4. BUTTONS — gradient primary, shine sweep, magnetic-ready
+   ===================================================================== */
+body.v7 .btn {
+  border-radius: 999px;
+  font-weight: 700;
+  padding: 15px 30px;
+  position: relative;
+  will-change: transform;
+  transition: transform var(--v7-t), box-shadow var(--v7-t), background-color var(--v7-t-fast),
+              border-color var(--v7-t-fast), color var(--v7-t-fast);
+}
+body.v7 .btn:active { transform: scale(.97); }
+
+body.v7 .btn-primary {
+  background: var(--v7-glow);
+  background-size: 160% 160%;
+  background-position: 0% 50%;
+  color: var(--v7-on-accent);
+  border: 1px solid rgba(255, 255, 255, .18);
+  box-shadow: 0 14px 36px rgba(240, 180, 76, .30), inset 0 1px 0 rgba(255,255,255,.35);
+  overflow: hidden;
+  isolation: isolate;
+}
+body.v7 .btn-primary:hover {
+  background-position: 100% 50%;
+  transform: translateY(-3px);
+  box-shadow: 0 20px 48px rgba(240, 180, 76, .42), inset 0 1px 0 rgba(255,255,255,.4);
+}
+/* Shine sweep — replaces the V5 infinite sheen with a hover sweep */
+body.v7 .btn-primary::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%);
+  transform: translateX(-140%) skewX(-12deg);
+  animation: none;
+  transition: transform 700ms var(--v7-ease);
+}
+body.v7 .btn-primary:hover::after { transform: translateX(140%) skewX(-12deg); }
+html[dir="rtl"] body.v7 .btn-primary::after { transform: translateX(140%) skewX(12deg); }
+html[dir="rtl"] body.v7 .btn-primary:hover::after { transform: translateX(-140%) skewX(12deg); }
+body.v7 .btn-primary > * { position: relative; z-index: 2; }
+
+body.v7 .btn-outline {
+  background: var(--v7-surface);
+  border: 1px solid var(--v7-border);
+  color: var(--v7-text);
+  backdrop-filter: var(--v7-blur); -webkit-backdrop-filter: var(--v7-blur);
+}
+body.v7 .btn-outline:hover {
+  border-color: var(--v7-border-hi);
+  color: var(--v7-accent);
+  background: var(--v7-glow-soft);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .30);
+}
+
+body.v7 .btn-whatsapp {
+  border-radius: 999px;
+  box-shadow: 0 14px 36px rgba(37, 211, 102, .28);
+}
+body.v7 .btn-whatsapp:hover { transform: translateY(-3px); box-shadow: 0 20px 48px rgba(37, 211, 102, .38); }
+
+body.v7 .nav-cta { padding: 10px 22px; font-size: 13px; }
+body.v7 .btn:focus-visible,
+body.v7 a:focus-visible,
+body.v7 button:focus-visible {
+  outline: 2px solid var(--v7-accent);
+  outline-offset: 3px;
+}
+
+
+/* =====================================================================
+   5. HERO — full viewport, animated mesh, giant type
+   (#home.v7-hero; body.v7 #home works as a fallback without the class)
+   ===================================================================== */
+body.v7 #home,
+body.v7 #home.v7-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex; align-items: center;
+  padding: 132px 8% 84px;
+  overflow: hidden;
+  background: var(--v7-bg);
+  isolation: isolate;
+}
+
+/* --- Animated gradient mesh (explicit layer added by HTML/JS) --- */
+body.v7 .v7-hero-mesh {
+  position: absolute; inset: -10%; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(55% 45% at 78% 12%, rgba(240,180,76,.22), transparent 65%),
+    radial-gradient(45% 40% at 12% 82%, rgba(255,138,61,.16), transparent 65%),
+    radial-gradient(50% 55% at 55% 55%, rgba(143,169,201,.13), transparent 70%),
+    radial-gradient(35% 35% at 88% 78%, rgba(249,115,22,.12), transparent 65%);
+  background-size: 160% 160%, 150% 150%, 170% 170%, 140% 140%;
+  animation: v7MeshShift 18s ease-in-out infinite alternate;
+  will-change: background-position, transform;
+}
+body.v7.light-mode .v7-hero-mesh {
+  background:
+    radial-gradient(55% 45% at 78% 12%, rgba(168,101,10,.16), transparent 65%),
+    radial-gradient(45% 40% at 12% 82%, rgba(194,97,12,.12), transparent 65%),
+    radial-gradient(50% 55% at 55% 55%, rgba(77,106,143,.12), transparent 70%),
+    radial-gradient(35% 35% at 88% 78%, rgba(217,119,6,.10), transparent 65%);
+  background-size: 160% 160%, 150% 150%, 170% 170%, 140% 140%;
+}
+@keyframes v7MeshShift {
+  0%   { background-position: 0% 0%, 100% 100%, 50% 50%, 80% 20%; transform: scale(1) rotate(0deg); }
+  50%  { background-position: 60% 40%, 20% 60%, 80% 30%, 30% 70%; transform: scale(1.06) rotate(1.2deg); }
+  100% { background-position: 100% 80%, 0% 20%, 30% 80%, 60% 90%; transform: scale(1.03) rotate(-1deg); }
+}
+
+/* CSS-only mesh fallback on #home::before (visible even without the layer) */
+body.v7 #home::before {
+  content: ""; position: absolute; inset: -10%; z-index: 0; pointer-events: none;
+  width: auto; height: auto; border-radius: 0;
+  background:
+    radial-gradient(50% 42% at 80% 10%, rgba(240,180,76,.16), transparent 65%),
+    radial-gradient(42% 38% at 10% 85%, rgba(255,138,61,.12), transparent 65%),
+    radial-gradient(48% 50% at 50% 60%, rgba(143,169,201,.10), transparent 70%);
+  background-size: 160% 160%, 150% 150%, 170% 170%;
+  animation: v7MeshShift 22s ease-in-out infinite alternate;
+}
+body.v7.light-mode #home::before {
+  background:
+    radial-gradient(50% 42% at 80% 10%, rgba(168,101,10,.12), transparent 65%),
+    radial-gradient(42% 38% at 10% 85%, rgba(194,97,12,.09), transparent 65%),
+    radial-gradient(48% 50% at 50% 60%, rgba(77,106,143,.09), transparent 70%);
+  background-size: 160% 160%, 150% 150%, 170% 170%;
+}
+/* When the explicit mesh layer exists, retire the pseudo fallback */
+body.v7 #home:has(.v7-hero-mesh)::before { display: none; }
+
+/* --- Film-grain noise overlay (SVG data-uri, no JS, no image file) --- */
+body.v7 #home::after,
+body.v7 .v7-noise {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  mix-blend-mode: overlay;
+}
+body.v7.light-mode #home::after,
+body.v7.light-mode .v7-noise { opacity: .06; mix-blend-mode: multiply; }
+
+body.v7 #heroCanvas { z-index: 1; opacity: .55; }
+body.v7 .hero-inner { position: relative; z-index: 2; width: 100%; }
+
+/* --- Availability badge with pulsing dot (always visible) --- */
+body.v7 .v7-availability,
+body.v7 .hero-greeting {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 9px 18px; border-radius: 999px;
+  background: var(--v7-surface);
+  border: 1px solid var(--v7-border);
+  backdrop-filter: var(--v7-blur); -webkit-backdrop-filter: var(--v7-blur);
+  font-size: var(--v7-fs-small); font-weight: 600; color: var(--v7-text);
+  text-transform: none; letter-spacing: 0;
+  margin-bottom: 28px;
+}
+body.v7 .v7-availability .v7-dot,
+body.v7 .hero-greeting-dot {
+  position: relative; flex: none;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--v7-green);
+  box-shadow: 0 0 0 0 rgba(62, 207, 142, .55);
+  animation: v7Pulse 2.2s ease-out infinite;
+}
+body.v7 .v7-availability .v7-dot::after,
+body.v7 .hero-greeting-dot::after {
+  content: ""; position: absolute; inset: -6px; border-radius: 50%;
+  border: 1px solid rgba(62, 207, 142, .45);
+  animation: v7PulseRing 2.2s ease-out infinite;
+}
+@keyframes v7Pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(62, 207, 142, .55); }
+  70%  { box-shadow: 0 0 0 9px rgba(62, 207, 142, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(62, 207, 142, 0); }
+}
+@keyframes v7PulseRing {
+  0%   { transform: scale(.6); opacity: 1; }
+  80%  { transform: scale(1.35); opacity: 0; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+
+/* --- Giant typography --- */
+body.v7 .v7-giant,
+body.v7 .hero-title {
+  font-family: var(--font-display);
+  font-size: var(--v7-fs-giant);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  max-width: 14em;
+  margin-bottom: 20px;
+  text-wrap: balance;
+}
+html[dir="rtl"] body.v7 .v7-giant,
+html[dir="rtl"] body.v7 .hero-title {
+  line-height: 1.35; letter-spacing: 0; max-width: 15em; font-weight: 700;
+  font-size: clamp(2.1rem, 4.8vw, 4rem);
+}
+/* Gradient accent words inside the giant headline */
+body.v7 .v7-giant .v7-grad,
+body.v7 .hero-title .v7-grad,
+body.v7 .v7-giant em,
+body.v7 .hero-title em {
+  font-style: normal;
+  background: var(--v7-text-grad);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+/* Per-character spans (JS splits the headline; CSS only positions them) */
+body.v7 .v7-char {
+  display: inline-block;
+  will-change: transform, opacity;
+  transform-origin: 50% 100%;
+}
+body.v7 .v7-word { display: inline-block; white-space: nowrap; }
+
+body.v7 .hero-desc {
+  font-size: var(--v7-fs-lead);
+  line-height: 1.75;
+  color: var(--v7-muted);
+  max-width: 560px;
+  margin-bottom: 36px;
+}
+body.v7 .role-rotator { font-size: clamp(1.05rem, 2vw, 1.35rem); margin-bottom: 22px; }
+body.v7 .role-rotator-text {
+  background: var(--v7-text-grad);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  font-weight: 700;
+}
+
+body.v7 .hero-btns { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 30px; }
+body.v7 .hero-trust { gap: 10px 28px; font-size: var(--v7-fs-small); }
+body.v7 .hero-trust i { color: var(--v7-green); margin-inline-end: 6px; }
+
+/* --- Proof strip → glass pills --- */
+body.v7 .proof-strip { gap: 10px; margin-top: 30px; }
+body.v7 .proof-strip .proof-item {
+  padding: 10px 16px; border-radius: 999px;
+  background: var(--v7-surface);
+  border: 1px solid var(--v7-border);
+  backdrop-filter: var(--v7-blur); -webkit-backdrop-filter: var(--v7-blur);
+  font-size: var(--v7-fs-small);
+  transition: transform var(--v7-t-fast), border-color var(--v7-t-fast);
+}
+body.v7 .proof-strip .proof-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--v7-border-hi);
+}
+body.v7 .proof-strip .proof-item i { color: var(--v7-accent); }
+
+/* --- Profile card: glass, glow ring, gentle float --- */
+body.v7 .profile-card {
+  border-radius: var(--v7-radius-lg);
+  background: var(--v7-surface);
+  border: 1px solid transparent;
+  background-image:
+    linear-gradient(var(--v7-surface-solid), var(--v7-surface-solid)),
+    var(--v7-border-grad);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: var(--v7-shadow-glow);
+  backdrop-filter: var(--v7-blur); -webkit-backdrop-filter: var(--v7-blur);
+  animation: rise .9s var(--v7-ease) .25s both, v7Float 7s ease-in-out 1.4s infinite;
+  will-change: transform;
+}
+body.v7 .profile-card::before {
+  content: ""; position: absolute; inset: -1px; z-index: 3; pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(120% 60% at 50% 0%, rgba(255,255,255,.14), transparent 55%);
+}
+body.v7 .profile-card img { border-radius: calc(var(--v7-radius-lg) - 1px); }
+body.v7 .profile-card figcaption {
+  inset-inline: 14px; bottom: 14px;
+  padding: 14px 18px; border-radius: var(--v7-radius-sm);
+  background: rgba(7, 12, 18, .55);
+  border: 1px solid rgba(255, 255, 255, .10);
+  backdrop-filter: blur(14px) saturate(150%); -webkit-backdrop-filter: blur(14px) saturate(150%);
+  color: #eef2f7;
+}
+body.v7.light-mode .profile-card figcaption {
+  background: rgba(255, 255, 255, .72);
+  border-color: rgba(15, 23, 42, .08);
+  color: #111827;
+}
+@keyframes v7Float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-10px) rotate(.4deg); }
+}
+
+/* --- Stats → glass pills row --- */
+body.v7 .hero-stats {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  background: transparent; border: 0; border-radius: 0;
+}
+body.v7 .hero-stats .stat-item {
+  flex: 1 1 120px;
+  padding: 16px 20px;
+  border: 1px solid var(--v7-border);
+  border-radius: var(--v7-radius);
+  background: var(--v7-surface);
+  backdrop-filter: var(--v7-blur); -webkit-backdrop-filter: var(--v7-blur);
+  text-align: center;
+  transition: transform var(--v7-t-fast), border-color var(--v7-t-fast);
+}
+body.v7 .hero-stats .stat-item:hover { transform: translateY(-3px); border-color: var(--v7-border-hi); }
+html[dir="rtl"] body.v7 .hero-stats .stat-item { border-left: 1px solid var(--v7-border); }
+body.v7 .stat-num {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem); font-weight: 800;
+  background: var(--v7-text-grad);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+body.v7 .stat-label { font-size: var(--v7-fs-micro); letter-spacing: .06em; text-transform: uppercase; color: var(--v7-muted); }
+html[dir="rtl"] body.v7 .stat-label { letter-spacing: 0; text-transform: none; font-size: var(--v7-fs-small); }
+
+/* --- Scroll indicator: dot travelling down a line --- */
+body.v7 .v7-scroll-indicator {
+  position: absolute; z-index: 3;
+  bottom: 34px; inset-inline-start: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  color: var(--v7-muted);
+  font-size: var(--v7-fs-micro); font-weight: 600;
+  letter-spacing: .18em; text-transform: uppercase;
+  text-decoration: none;
+}
+html[dir="rtl"] body.v7 .v7-scroll-indicator { transform: translateX(50%); letter-spacing: 0; text-transform: none; }
+body.v7 .v7-scroll-indicator .v7-scroll-line {
+  position: relative; width: 1px; height: 56px; overflow: hidden;
+  background: linear-gradient(180deg, transparent, var(--v7-border) 20%, var(--v7-border) 80%, transparent);
+}
+body.v7 .v7-scroll-indicator .v7-scroll-dot {
+  position: absolute; inset-inline-start: 50%; top: 0;
+  width: 5px; height: 5px; margin-inline-start: -2.5px; border-radius: 50%;
+  background: var(--v7-accent);
+  box-shadow: 0 0 10px rgba(240, 180, 76, .8);
+  animation: v7ScrollDot 2.4s var(--v7-ease) infinite;
+}
+@keyframes v7ScrollDot {
+  0%   { transform: translateY(-8px); opacity: 0; }
+  25%  { opacity: 1; }
+  75%  { opacity: 1; }
+  100% { transform: translateY(56px); opacity: 0; }
+}
+body.v7 .v7-scroll-indicator:hover { color: var(--v7-accent); }
+
+
+/* =====================================================================
+   6. MARQUEE — bigger type, gradient edge fade (RTL-safe)
+   ===================================================================== */
+body.v7 .marquee {
+  background: var(--v7-surface);
+  backdrop-filter: var(--v7-blur); -webkit-backdrop-filter: var(--v7-blur);
+  border-top: 1px solid var(--v7-border);
+  border-bottom: 1px solid var(--v7-border);
+  padding: 20px 0;
+}
+body.v7 .marquee-track { animation-duration: 30s; }
+body.v7 .marquee-track span {
+  font-size: 1.05rem; font-weight: 800; letter-spacing: .02em;
+  color: var(--v7-muted);
+  padding-inline: 28px;
+}
+body.v7 .marquee-track span i { color: var(--v7-accent); }
+body.v7 .marquee-track span .v7-grad { font-weight: 800; }
+
+
+/* =====================================================================
+   7. BENTO GRID — glass tiles, gradient borders, spotlight hover
+   ===================================================================== */
+body.v7 .v7-bento { padding: 110px 8%; position: relative; }
+body.v7 .bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(180px, auto);
+  gap: 18px;
+}
+body.v7 .bento-tile {
+  position: relative;
+  padding: 30px;
+  border-radius: var(--v7-radius);
+  border: 1px solid transparent;
+  background-image:
+    linear-gradient(var(--v7-surface-solid), var(--v7-surface-solid)),
+    var(--v7-border-grad);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: var(--v7-shadow);
+  overflow: hidden;
+  display: flex; flex-direction: column; gap: 12px;
+  transition: transform var(--v7-t), box-shadow var(--v7-t);
+}
+/* Spotlight follows the cursor (JS sets --mx / --my) */
+body.v7 .bento-tile::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%),
+              rgba(240,180,76,.16), transparent 45%);
+  opacity: 0; transition: opacity var(--v7-t-fast);
+}
+body.v7.light-mode .bento-tile::before {
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%),
+              rgba(168,101,10,.12), transparent 45%);
+}
+body.v7 .bento-tile:hover::before { opacity: 1; }
+body.v7 .bento-tile:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--v7-shadow-glow);
+}
+body.v7 .bento-tile > * { position: relative; z-index: 1; }
+
+/* Tile size variants */
+body.v7 .bento-tile.tile-lg   { grid-column: span 2; grid-row: span 2; }
+body.v7 .bento-tile.tile-wide { grid-column: span 2; }
+body.v7 .bento-tile.tile-tall { grid-row: span 2; }
+
+/* Tile content helpers */
+body.v7 .bento-tile .tile-ico {
+  width: 52px; height: 52px; border-radius: 16px;
+  display: grid; place-items: center;
+  background: var(--v7-glow-soft);
+  border: 1px solid var(--v7-border-hi);
+  color: var(--v7-accent); font-size: 22px;
+  margin-bottom: 6px;
+}
+body.v7 .bento-tile h3 { font-size: var(--v7-fs-h3); font-weight: 800; line-height: 1.2; }
+body.v7 .bento-tile p { color: var(--v7-muted); font-size: .95rem; line-height: 1.7; }
+body.v7 .bento-tile .tile-num {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4vw, 3.6rem); font-weight: 800; line-height: 1;
+  background: var(--v7-text-grad);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+body.v7 .bento-tile .tile-link {
+  margin-top: auto; display: inline-flex; align-items: center; gap: 8px;
+  color: var(--v7-accent); font-weight: 700; font-size: var(--v7-fs-small);
+}
+body.v7 .bento-tile .tile-link i { transition: transform var(--v7-t-fast); }
+body.v7 .bento-tile:hover .tile-link i { transform: translateX(4px); }
+html[dir="rtl"] body.v7 .bento-tile .tile-link i { transform: scaleX(-1); }
+html[dir="rtl"] body.v7 .bento-tile:hover .tile-link i { transform: scaleX(-1) translateX(4px); }
+body.v7 .bento-tile img.tile-img {
+  width: 100%; height: 100%; object-fit: cover;
+  border-radius: calc(var(--v7-radius) - 8px);
+}
+
+
+/* =====================================================================
+   8. SERVICES — bento-style glass tiles
+   ===================================================================== */
+body.v7 .band { background: var(--v7-bg-2); }
+body.v7 #services, body.v7 #process, body.v7 #faq, body.v7 #reviews { padding: 110px 8%; }
+
+body.v7 .svc-grid { gap: 18px; }
+body.v7 .svc {
+  padding: 30px;
+  border-radius: var(--v7-radius);
+  border: 1px solid transparent;
+  background-image:
+    linear-gradient(var(--v7-surface-solid), var(--v7-surface-solid)),
+    var(--v7-border-grad);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: var(--v7-shadow);
+  position: relative; overflow: hidden;
+  transition: transform var(--v7-t), box-shadow var(--v7-t);
+}
+body.v7 .svc::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%),
+              rgba(240,180,76,.14), transparent 45%);
+  opacity: 0; transition: opacity var(--v7-t-fast);
+}
+body.v7.light-mode .svc::before {
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%),
+              rgba(168,101,10,.10), transparent 45%);
+}
+body.v7 .svc:hover::before { opacity: 1; }
+body.v7 .svc:hover { transform: translateY(-6px); box-shadow: var(--v7-shadow-glow); }
+body.v7 .svc-ico {
+  width: 52px; height: 52px; border-radius: 16px;
+  display: grid; place-items: center;
+  background: var(--v7-glow-soft);
+  border: 1px solid var(--v7-border-hi);
+  font-size: 22px; color: var(--v7-accent);
+  margin-bottom: 14px;
+  transition: transform var(--v7-t);
+}
+body.v7 .svc:hover .svc-ico { transform: translateY(-3px) scale(1.08) rotate(-4deg); }
+body.v7 .svc h3 { font-size: 1.2rem; font-weight: 800; }
+body.v7 .svc p { font-size: .95rem; line-height: 1.7; }
+body.v7 .svc-price {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 800;
+  background: var(--v7-text-grad);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+body.v7 .band-link a { color: var(--v7-accent); font-weight: 700; }
+body.v7 .band-link a i { margin-inline-start: 6px; transition: transform var(--v7-t-fast); }
+body.v7 .band-link a:hover i { transform: translateX(4px); }
+html[dir="rtl"] body.v7 .band-link a i { transform: scaleX(-1); }
+html[dir="rtl"] body.v7 .band-link a:hover i { transform: scaleX(-1) translateX(4px); }
+
+/* Services page cards share the glass treatment */
+body.v7 .service-card {
+  border-radius: var(--v7-radius);
+  border: 1px solid transparent;
+  background-image:
+    linear-gradient(var(--v7-surface-solid), var(--v7-surface-solid)),
+    var(--v7-border-grad);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: var(--v7-shadow);
+  transition: transform var(--v7-t), box-shadow var(--v7-t);
+}
+body.v7 .service-card:hover { transform: translateY(-6px); box-shadow: var(--v7-shadow-glow); }
+body.v7 .service-icon-wrap { border-radius: 16px; background: var(--v7-glow-soft); border: 1px solid var(--v7-border-hi); }
+body.v7 .service-badge { background: var(--v7-glow); color: var(--v7-on-accent); border-radius: 999px; inset-inline-end: 18px; }
+body.v7 .cta-section {
+  border-radius: var(--v7-radius-lg);
+  border: 1px solid transparent;
+  background-image:
+    linear-gradient(var(--v7-surface-solid), var(--v7-surface-solid)),
+    var(--v7-border-grad);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: var(--v7-shadow-glow);
+}
+
+
+/* =====================================================================
+   9. PROJECTS — horizontal scroll track (desktop), vertical on mobile
+   ===================================================================== */
+body.v7 #projects { padding: 110px 8%; }
+
+/* --- Horizontal track (≥1024px; JS translates it on scroll) --- */
+body.v7 .v7-hscroll-wrap { position: relative; }
+@media (min-width: 1024px) {
+  body.v7 .v7-hscroll-wrap { overflow: hidden; }
+  body.v7 .v7-hscroll-track {
+    display: flex; flex-direction: row; align-items: stretch;
+    gap: 28px;
+    width: max-content;
+    padding: 12px 4px 28px;
+    will-change: transform;
+  }
+  body.v7 .v7-hscroll-track > .project-card,
+  body.v7 .v7-hscroll-track .projects-grid > .project-card {
+    flex: 0 0 auto;
+    width: 420px; min-width: 420px; max-width: 420px;
+  }
+  body.v7 .v7-hscroll-track .projects-grid {
+    display: flex; flex-direction: row; gap: 28px; width: max-content;
+  }
+}
+/* Mobile / tablet: normal vertical stack, no horizontal overflow */
+@media (max-width: 1023px) {
+  body.v7 .v7-hscroll-wrap { overflow: visible; }
+  body.v7 .v7-hscroll-track {
+    display: flex; flex-direction: column; gap: 20px;
+    width: auto; transform: none !important;
+  }
+  body.v7 .v7-hscroll-track > .project-card { width: 100%; min-width: 0; max-width: none; }
+}
+
+/* Optional progress bar under the track (JS sets --progress) */
+body.v7 .v7-hscroll-progress {
+  height: 3px; border-radius: 99px; margin-top: 8px;
+  background: var(--v7-border); overflow: hidden;
+}
+body.v7 .v7-hscroll-progress::after {
+  content: ""; display: block; height: 100%; width: 100%;
+  background: var(--v7-glow);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left center;
+}
+html[dir="rtl"] body.v7 .v7-hscroll-progress::after { transform-origin: right center; }
+
+/* --- Project cards: bigger radius, glass, image zoom, gradient veil --- */
+body.v7 .project-card {
+  position: relative;
+  border-radius: var(--v7-radius);
+  border: 1px solid transparent;
+  background-image:
+    linear-gradient(var(--v7-surface-solid), var(--v7-surface-solid)),
+    var(--v7-border-grad);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: var(--v7-shadow);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  transition: transform var(--v7-t), box-shadow var(--v7-t);
+}
+body.v7 .project-card:hover { transform: translateY(-8px); box-shadow: var(--v7-shadow-glow); }
+
+body.v7 .project-img {
+  position: relative; height: 230px; overflow: hidden;
+  background: var(--v7-bg-2);
+}
+body.v7 .project-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 900ms var(--v7-ease);
+}
+body.v7 .project-card:hover .project-img img { transform: scale(1.08); }
+body.v7 .project-img::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, transparent 45%, rgba(7,12,18,.55) 100%);
+  opacity: .8; transition: opacity var(--v7-t);
+}
+body.v7.light-mode .project-img::after {
+  background: linear-gradient(180deg, transparent 50%, rgba(15,23,42,.28) 100%);
+}
+body.v7 .project-card:hover .project-img::after { opacity: 1; }
+body.v7 .project-img-overlay { background: rgba(7, 12, 18, .45); backdrop-filter: blur(2px); }
+body.v7 .proj-link-btn {
+  background: var(--v7-glow); color: var(--v7-on-accent);
+  box-shadow: 0 10px 28px rgba(240, 180, 76, .45);
+}
+
+body.v7 .project-body { padding: 26px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+body.v7 .project-name { font-size: 1.3rem; font-weight: 800; line-height: 1.25; }
+body.v7 .project-desc { font-size: .95rem; line-height: 1.7; color: var(--v7-muted); }
+body.v7 .project-tag {
+  border-radius: 999px; padding: 5px 12px;
+  border: 1px solid var(--v7-border);
+  background: var(--v7-surface-hi);
+  font-size: var(--v7-fs-micro); font-weight: 600;
+}
+body.v7 .project-tag-review { border-color: var(--v7-border-hi); color: var(--v7-accent); background: var(--v7-glow-soft); }
+body.v7 .case-meta li::before { background: var(--v7-accent); }
+body.v7 .case-meta li b { color: var(--v7-text); }
+body.v7 .project-visit, body.v7 .project-case { color: var(--v7-accent); font-weight: 700; }
+
+/* Flagship card — special animated glow border */
+body.v7 .project-card.flagship {
+  border: 1px solid transparent;
+  background-image:
+    linear-gradient(var(--v7-surface-solid), var(--v7-surface-solid)),
+    linear-gradient(140deg, #f7cf86, #f0b44c 30%, #ff8a3d 60%, #f97316);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: var(--v7-shadow-glow);
+}
+body.v7 .project-card.flagship::before {
+  content: ""; position: absolute; inset: -40%; z-index: 0; pointer-events: none;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(240,180,76,.16) 60deg, transparent 140deg);
+  animation: v7FlagshipSweep 7s linear infinite;
+}
+body.v7 .project-card.flagship > * { position: relative; z-index: 1; }
+@keyframes v7FlagshipSweep { to { transform: rotate(360deg); } }
+body.v7 .flagship-badge {
+  background: var(--v7-glow); color: var(--v7-on-accent);
+  border-radius: 999px; padding: 6px 14px;
+  box-shadow: 0 8px 24px rgba(240, 180, 76, .40);
+}
+body.v7 .project-card.flagship .project-img { height: 260px; }
+
+/* CTA card keeps its dashed identity, upgraded */
+body.v7 .project-cta {
+  border-style: dashed; border-color: var(--v7-border-hi);
+  background: var(--v7-glow-soft);
+  align-items: flex-start; justify-content: center;
+}
+body.v7 .project-cta:hover { border-color: var(--v7-accent); }
+
+/* Filter pills */
+body.v7 .filter-btn {
+  border-radius: 999px; padding: 10px 20px;
+  border: 1px solid var(--v7-border);
+  background: var(--v7-surface);
+  backdrop-filter: var(--v7-blur); -webkit-backdrop-filter: var(--v7-blur);
+  transition: transform var(--v7-t-fast), border-color var(--v7-t-fast), color var(--v7-t-fast);
+}
+body.v7 .filter-btn:hover { border-color: var(--v7-border-hi); color: var(--v7-accent); transform: translateY(-2px); }
+body.v7 .filter-btn.active { background: var(--v7-glow); color: var(--v7-on-accent); border-color: transparent; }
+body.v7 .project-filters.has-ind .filter-ind { background: var(--v7-glow); border-radius: 999px; }
+
+
+/* =====================================================================
+   10. PROCESS — glass steps + scroll progress rail
+   ===================================================================== */
+body.v7 .steps {
+  position: relative;
+  padding-inline-start: 44px;
+  gap: 18px;
+}
+/* Vertical rail; JS drives --progress (0..1) */
+body.v7 .v7-progress-line {
+  position: absolute; z-index: 0;
+  inset-inline-start: 16px; top: 8px; bottom: 8px;
+  width: 3px; border-radius: 99px;
+  background: var(--v7-border);
+  overflow: hidden;
+}
+body.v7 .v7-progress-line::after {
+  content: ""; position: absolute; inset: 0;
+  background: var(--v7-glow);
+  transform: scaleY(var(--progress, 0));
+  transform-origin: top center;
+  box-shadow: 0 0 12px rgba(240, 180, 76, .6);
+}
+body.v7 .step {
+  position: relative; z-index: 1;
+  padding: 28px;
+  border-radius: var(--v7-radius);
+  border: 1px solid transparent;
+  background-image:
+    linear-gradient(var(--v7-surface-solid), var(--v7-surface-solid)),
+    var(--v7-border-grad);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: var(--v7-shadow);
+  transition: transform var(--v7-t), box-shadow var(--v7-t);
+}
+body.v7 .step:hover { transform: translateY(-5px); box-shadow: var(--v7-shadow-glow); }
+body.v7 .step-n {
+  width: 42px; height: 42px; font-size: 16px;
+  background: var(--v7-glow); color: var(--v7-on-accent);
+  box-shadow: 0 8px 22px rgba(240, 180, 76, .35);
+}
+body.v7 .step:hover .step-n {
+  transform: scale(1.1) rotate(-4deg);
+  box-shadow: 0 0 0 7px rgba(240,180,76,.15), 0 10px 26px rgba(240,180,76,.4);
+}
+body.v7 .step h3 { font-size: 1.15rem; font-weight: 800; }
+body.v7 .step p { font-size: .95rem; line-height: 1.7; }
+
+
+/* =====================================================================
+   11. REVIEWS — glass quote card, marquee-ready track
+   ===================================================================== */
+body.v7 .review-wrap { gap: 20px; }
+body.v7 .review {
+  padding: 38px;
+  border-radius: var(--v7-radius-lg);
+  border: 1px solid transparent;
+  background-image:
+    linear-gradient(var(--v7-surface-solid), var(--v7-surface-solid)),
+    var(--v7-border-grad);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: var(--v7-shadow-glow);
+  position: relative; overflow: hidden;
+}
+body.v7 .review::before {
+  content: "\201C"; position: absolute; top: -18px; inset-inline-end: 22px;
+  font-family: Georgia, serif; font-size: 130px; line-height: 1;
+  color: var(--v7-accent); opacity: .14; pointer-events: none;
+}
+body.v7 .review-stars { color: var(--v7-accent); font-size: 18px; gap: 5px; }
+body.v7 .review blockquote {
+  font-size: clamp(1.3rem, 2.6vw, 1.75rem); font-weight: 800; line-height: 1.55;
+}
+body.v7 .review-side {
+  padding: 38px;
+  border-radius: var(--v7-radius-lg);
+  border: 1px dashed var(--v7-border-hi);
+  background: var(--v7-glow-soft);
+}
+body.v7 .review-src, body.v7 .review-profile { color: var(--v7-accent); font-weight: 700; }
+
+/* Marquee-ready reviews (JS/HTML can wrap cards in .v7-reviews-track) */
+body.v7 .v7-reviews-marquee {
+  overflow: hidden; position: relative;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+body.v7 .v7-reviews-track {
+  display: flex; gap: 20px; width: max-content;
+  animation: v7ReviewsMove 40s linear infinite;
+}
+body.v7 .v7-reviews-marquee:hover .v7-reviews-track { animation-play-state: paused; }
+body.v7 .v7-reviews-track > * { flex: 0 0 auto; width: min(420px, 85vw); }
+@keyframes v7ReviewsMove { to { transform: translateX(-50%); } }
+html[dir="rtl"] body.v7 .v7-reviews-track { animation-name: v7ReviewsMoveRtl; }
+@keyframes v7ReviewsMoveRtl { to { transform: translateX(50%); } }
+
+
+/* =====================================================================
+   12. ABOUT / SKILLS
+   ===================================================================== */
+body.v7 #about { padding: 110px 8%; }
+body.v7 .about-fact {
+  padding: 18px;
+  border-radius: var(--v7-radius-sm);
+  border: 1px solid transparent;
+  background-image:
+    linear-gradient(var(--v7-surface-solid), var(--v7-surface-solid)),
+    var(--v7-border-grad);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  transition: transform var(--v7-t-fast), box-shadow var(--v7-t-fast);
+}
+body.v7 .about-fact:hover { transform: translateY(-3px); box-shadow: var(--v7-shadow); }
+body.v7 .about-fact i { color: var(--v7-accent); font-size: 18px; }
+
+body.v7 .skills-tools {
+  padding: 36px;
+  border-radius: var(--v7-radius-lg);
+  border: 1px solid transparent;
+  background-image:
+    linear-gradient(var(--v7-surface-solid), var(--v7-surface-solid)),
+    var(--v7-border-grad);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: var(--v7-shadow);
+}
+body.v7 .tool-pill {
+  border-radius: 999px; padding: 9px 16px;
+  background: var(--v7-surface-hi);
+  border: 1px solid var(--v7-border);
+  transition: transform var(--v7-t-fast), border-color var(--v7-t-fast), background-color var(--v7-t-fast);
+}
+body.v7 .tool-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--v7-border-hi);
+  background: var(--v7-glow-soft);
+}
+body.v7 .tool-pill i { color: var(--v7-accent); }
+body.v7 .soft-pill { border-radius: 999px; border: 1px solid var(--v7-border); }
+body.v7 .credential {
+  border-radius: var(--v7-radius);
+  border: 1px solid transparent;
+  background-image:
+    linear-gradient(var(--v7-surface-solid), var(--v7-surface-solid)),
+    var(--v7-border-grad);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+
+/* =====================================================================
+   13. FAQ — glass details, animated open
+   ===================================================================== */
+body.v7 .faq-list { max-width: 820px; gap: 14px; }
+body.v7 .faq {
+  border-radius: var(--v7-radius);
+  border: 1px solid transparent;
+  background-image:
+    linear-gradient(var(--v7-surface-solid), var(--v7-surface-solid)),
+    var(--v7-border-grad);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: var(--v7-shadow);
+  overflow: hidden;
+  transition: box-shadow var(--v7-t);
+}
+body.v7 .faq[open] { box-shadow: var(--v7-shadow-glow); }
+body.v7 .faq summary {
+  padding: 22px 26px;
+  font-size: 1.05rem; font-weight: 700;
+  gap: 18px;
+}
+body.v7 .faq summary::after {
+  content: "+";
+  flex: none;
+  width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--v7-glow-soft);
+  border: 1px solid var(--v7-border-hi);
+  color: var(--v7-accent); font-size: 20px; line-height: 1;
+  transition: transform var(--v7-t), background-color var(--v7-t-fast), color var(--v7-t-fast);
+}
+body.v7 .faq[open] summary::after {
+  transform: rotate(45deg);
+  background: var(--v7-glow); color: var(--v7-on-accent);
+}
+body.v7 .faq p {
+  padding: 0 26px 24px;
+  font-size: 1rem; line-height: 1.8; color: var(--v7-muted);
+}
+/* Smooth open where the platform supports it (progressive enhancement) */
+@supports (interpolate-size: allow-keywords) {
+  body.v7 .faq { interpolate-size: allow-keywords; }
+  body.v7 .faq::details-content {
+    block-size: 0; overflow: hidden;
+    transition: block-size 380ms var(--v7-ease), content-visibility 380ms allow-discrete;
+  }
+  body.v7 .faq[open]::details-content { block-size: auto; }
+}
+/* Fallback entrance for the answer text */
+body.v7 .faq[open] p { animation: v7FaqIn 380ms var(--v7-ease) both; }
+@keyframes v7FaqIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: none; }
+}
+/* Optional wrapper variant (HTML may add .faq-a for max-height animation) */
+body.v7 .faq .faq-a {
+  max-height: 0; opacity: 0; overflow: hidden;
+  transition: max-height 420ms var(--v7-ease), opacity 300ms ease;
+}
+body.v7 .faq[open] .faq-a { max-height: 480px; opacity: 1; }
+
+
+/* =====================================================================
+   14. CONTACT — glass cards, glowing inputs, success state kept
+   ===================================================================== */
+body.v7 #contact { padding: 110px 8%; }
+body.v7 .contact-card {
+  border-radius: var(--v7-radius);
+  border: 1px solid transparent;
+  background-image:
+    linear-gradient(var(--v7-surface-solid), var(--v7-surface-solid)),
+    var(--v7-border-grad);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: var(--v7-shadow);
+  transition: transform var(--v7-t-fast), box-shadow var(--v7-t-fast);
+}
+body.v7 .contact-card:hover { transform: translateY(-3px); box-shadow: var(--v7-shadow-glow); }
+body.v7 .contact-card-icon {
+  border-radius: 14px;
+  background: var(--v7-glow-soft);
+  border: 1px solid var(--v7-border-hi);
+  color: var(--v7-accent);
+}
+body.v7 .contact-social-btn {
+  border-radius: 14px;
+  background: var(--v7-surface);
+  border: 1px solid var(--v7-border);
+  backdrop-filter: var(--v7-blur); -webkit-backdrop-filter: var(--v7-blur);
+  transition: transform var(--v7-t-fast), border-color var(--v7-t-fast), color var(--v7-t-fast);
+}
+body.v7 .contact-social-btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--v7-border-hi); color: var(--v7-accent);
+}
+
+body.v7 .contact-form-wrap {
+  border-radius: var(--v7-radius-lg);
+  border: 1px solid transparent;
+  background-image:
+    linear-gradient(var(--v7-surface-solid), var(--v7-surface-solid)),
+    var(--v7-border-grad);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: var(--v7-shadow-glow);
+  padding: 38px;
+}
+body.v7 .form-group label { font-size: .9rem; font-weight: 700; color: var(--v7-text); }
+body.v7 .form-group input,
+body.v7 .form-group select,
+body.v7 .form-group textarea {
+  border-radius: var(--v7-radius-sm);
+  background: var(--v7-surface-hi);
+  border: 1px solid var(--v7-border);
+  padding: 15px 18px;
+  font-size: 1rem;
+  transition: border-color var(--v7-t-fast), box-shadow var(--v7-t-fast), background-color var(--v7-t-fast);
+}
+body.v7 .form-group input::placeholder,
+body.v7 .form-group textarea::placeholder { color: var(--muted2); }
+body.v7 .form-group input:focus,
+body.v7 .form-group select:focus,
+body.v7 .form-group textarea:focus {
+  border-color: var(--v7-accent);
+  background: var(--v7-glow-soft);
+  box-shadow: 0 0 0 4px rgba(240, 180, 76, .14), 0 10px 30px rgba(240, 180, 76, .10);
+  outline: none;
+}
+body.v7.light-mode .form-group input:focus,
+body.v7.light-mode .form-group select:focus,
+body.v7.light-mode .form-group textarea:focus {
+  box-shadow: 0 0 0 4px rgba(168, 101, 10, .14), 0 10px 30px rgba(168, 101, 10, .10);
+}
+body.v7 .form-group input.error,
+body.v7 .form-group textarea.error,
+body.v7 .form-group input.input-error,
+body.v7 .form-group textarea.input-error {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 4px rgba(248, 113, 113, .14);
+}
+
+/* Success screen: keep the animated checkmark, add the glow */
+body.v7 .form-success-screen .checkmark-circle { stroke: var(--v7-accent); }
+body.v7 .form-success-screen .checkmark-check { stroke: var(--v7-green); }
+body.v7 .form-success-screen svg { filter: drop-shadow(0 10px 26px rgba(240, 180, 76, .35)); }
+body.v7 .success-desc { font-size: 1rem; line-height: 1.75; }
+
+
+/* =====================================================================
+   15. FOOTER / FLOATING BUTTONS / INNER PAGES
+   ===================================================================== */
+body.v7 footer {
+  background: var(--v7-bg-2);
+  border-top: 1px solid transparent;
+  border-image: linear-gradient(90deg, transparent, rgba(240,180,76,.35), transparent) 1;
+}
+body.v7 .footer-logo { font-weight: 800; }
+body.v7 .footer-links a { transition: color var(--v7-t-fast); }
+body.v7 .footer-links a:hover { color: var(--v7-accent); }
+
+body.v7 .back-to-top {
+  width: 48px; height: 48px;
+  border-radius: 16px;
+  background: var(--v7-glow);
+  color: var(--v7-on-accent);
+  border: 1px solid rgba(255, 255, 255, .18);
+  box-shadow: 0 14px 36px rgba(240, 180, 76, .35);
+  inset-inline-end: 28px;
+}
+body.v7 .back-to-top:hover { transform: translateY(-4px); box-shadow: 0 20px 48px rgba(240, 180, 76, .45); }
+body.v7 .wa-float { box-shadow: 0 14px 36px rgba(37, 211, 102, .35); }
+
+/* Inner-page heroes get the giant treatment too */
+body.v7 .page-hero,
+body.v7 .cv-page-hero,
+body.v7 .cs-hero {
+  background:
+    radial-gradient(900px 420px at 85% -10%, rgba(240,180,76,.12), transparent 60%),
+    radial-gradient(700px 380px at 5% 110%, rgba(255,138,61,.08), transparent 60%),
+    var(--v7-bg);
+}
+body.v7 .page-hero h1,
+body.v7 .cv-hero-name,
+body.v7 .cs-hero h1 {
+  font-size: var(--v7-fs-display);
+  font-weight: 800; line-height: 1.05; letter-spacing: -.025em;
+}
+html[dir="rtl"] body.v7 .page-hero h1,
+html[dir="rtl"] body.v7 .cv-hero-name,
+html[dir="rtl"] body.v7 .cs-hero h1 { line-height: 1.35; letter-spacing: 0; }
+body.v7 .cv-timeline-item,
+body.v7 .cv-lang-item,
+body.v7 .cs-pain,
+body.v7 .cs-hl,
+body.v7 .cm-card,
+body.v7 .role-panel,
+body.v7 .safe {
+  border-radius: var(--v7-radius);
+  border: 1px solid transparent;
+  background-image:
+    linear-gradient(var(--v7-surface-solid), var(--v7-surface-solid)),
+    var(--v7-border-grad);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: var(--v7-shadow);
+}
+body.v7 .cs-cta {
+  border-radius: var(--v7-radius-lg);
+  border: 1px solid transparent;
+  background-image:
+    linear-gradient(var(--v7-surface-solid), var(--v7-surface-solid)),
+    var(--v7-border-grad);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: var(--v7-shadow-glow);
+}
+body.v7 .cs-badge { background: var(--v7-glow); color: var(--v7-on-accent); border-radius: 999px; }
+
+
+/* =====================================================================
+   16. CUSTOM CURSOR — enhanced ring with label
+   (elements #cursorDot / #cursorRing are injected by JS, gated by
+   html.has-cursor; hidden on touch + reduced motion, as before)
+   ===================================================================== */
+body.v7 #cursorDot {
+  width: 8px; height: 8px;
+  background: var(--v7-accent);
+  box-shadow: 0 0 12px rgba(240, 180, 76, .7);
+}
+body.v7 #cursorRing {
+  width: 40px; height: 40px;
+  border: 1.5px solid rgba(240, 180, 76, .75);
+  background: rgba(240, 180, 76, .05);
+  backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+  transition: width .28s var(--v7-ease), height .28s var(--v7-ease),
+              background-color .28s ease, border-color .28s ease, box-shadow .28s ease;
+}
+body.v7 #cursorRing.cursor-hover {
+  width: 60px; height: 60px;
+  background: rgba(240, 180, 76, .12);
+  border-color: var(--v7-accent);
+  box-shadow: 0 0 0 6px rgba(240, 180, 76, .08), 0 10px 30px rgba(240, 180, 76, .20);
+}
+body.v7 #cursorRing.cursor-down { width: 30px; height: 30px; }
+body.v7 #cursorRing.cursor-label-on {
+  width: 78px; height: 78px;
+  background: var(--v7-glow);
+  border-color: transparent;
+  box-shadow: 0 16px 40px rgba(240, 180, 76, .45);
+}
+body.v7 .cursor-label {
+  font-family: var(--font-display);
+  font-size: 12px; font-weight: 800; letter-spacing: .04em;
+  color: var(--v7-on-accent);
+  text-transform: uppercase;
+}
+html[dir="rtl"] body.v7 .cursor-label { letter-spacing: 0; text-transform: none; }
+
+/* Spotlight helper for tilt cards (JS sets --mx / --my) */
+body.v7 .tilt-card::before {
+  background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 50%),
+              rgba(240,180,76,.16), transparent 45%);
+}
+body.v7.light-mode .tilt-card::before {
+  background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 50%),
+              rgba(168,101,10,.12), transparent 45%);
+}
+
+/* Preloader / overlay pick up the gradient identity */
+body.v7 .preloader-logo {
+  background: var(--v7-glow); color: var(--v7-on-accent);
+  border: 0; border-radius: 20px;
+  box-shadow: 0 18px 44px rgba(240, 180, 76, .40);
+}
+body.v7 .preloader-bar { background: var(--v7-glow); }
+body.v7 #pageOverlay .overlay-mark {
+  background: var(--v7-text-grad);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  opacity: 1;
+}
+
+
+/* =====================================================================
+   17. MOTION OFF + REDUCED MOTION
+   ===================================================================== */
+body.v7.motion-off *,
+body.v7.motion-off *::before,
+body.v7.motion-off *::after {
+  animation: none !important;
+  transition: none !important;
+}
+body.v7.motion-off #heroCanvas,
+body.v7.motion-off canvas { display: none !important; }
+body.v7.motion-off .profile-card,
+body.v7.motion-off .bento-tile,
+body.v7.motion-off .project-card,
+body.v7.motion-off .svc,
+body.v7.motion-off .step { transform: none !important; }
+body.v7.motion-off .v7-hero-mesh,
+body.v7.motion-off #home::before { transform: none !important; }
+
+/* V7.1: was @media (prefers-reduced-motion: reduce) — now scoped to
+   body.motion-off only, so Motion:On always shows full animation
+   even when the OS requests reduced motion. */
+body.v7.motion-off #heroCanvas { display: none !important; }
+body.v7.motion-off .v7-scroll-indicator { display: none !important; }
+body.v7.motion-off .hero-stats .stat-item { transform: none !important; }
+body.v7.motion-off .v7-giant, body.v7.motion-off .hero-title, body.v7.motion-off .v7-char { opacity: 1 !important; }
+
+
+/* =====================================================================
+   18. RESPONSIVE — no horizontal overflow down to 390px
+   ===================================================================== */
+@media (max-width: 1100px) {
+  body.v7 .bento-grid { grid-template-columns: repeat(2, 1fr); }
+  body.v7 .bento-tile.tile-lg { grid-column: span 2; grid-row: span 1; }
+  body.v7 .bento-tile.tile-tall { grid-row: span 1; }
+}
+@media (max-width: 900px) {
+  body.v7 #home, body.v7 #home.v7-hero { padding: 130px 6% 90px; min-height: auto; }
+  body.v7 .v7-bento, body.v7 #services, body.v7 #process, body.v7 #faq,
+  body.v7 #reviews, body.v7 #projects, body.v7 #about, body.v7 #contact { padding: 80px 6%; }
+  body.v7 .hero-right { max-width: 440px; }
+  body.v7 .steps { padding-inline-start: 36px; }
+  body.v7 .v7-progress-line { inset-inline-start: 12px; }
+  body.v7 .v7-scroll-indicator { display: none; }
+}
+@media (max-width: 640px) {
+  body.v7 #home, body.v7 #home.v7-hero { padding: 118px 5% 72px; }
+  body.v7 .v7-giant, body.v7 .hero-title { font-size: clamp(2rem, 9.5vw, 2.6rem); max-width: 100%; }
+  body.v7 .bento-grid { grid-template-columns: 1fr; grid-auto-rows: auto; }
+  body.v7 .bento-tile.tile-lg,
+  body.v7 .bento-tile.tile-wide { grid-column: span 1; }
+  body.v7 .bento-tile { padding: 24px; }
+  body.v7 .hero-btns .btn { width: 100%; justify-content: center; }
+  body.v7 .hero-stats .stat-item { flex: 1 1 100px; padding: 14px 12px; }
+  body.v7 .contact-form-wrap { padding: 26px 20px; }
+  body.v7 .review, body.v7 .review-side { padding: 28px 22px; }
+  body.v7 .steps { padding-inline-start: 30px; }
+  body.v7 .v7-progress-line { inset-inline-start: 10px; }
+  body.v7 .back-to-top { inset-inline-end: 16px; }
+  body.v7 .marquee-track span { font-size: .95rem; padding-inline: 18px; }
+}
+@media (max-width: 420px) {
+  body.v7 .v7-giant, body.v7 .hero-title { font-size: clamp(1.9rem, 10vw, 2.4rem); }
+  body.v7 .section-title { font-size: clamp(1.7rem, 8vw, 2.2rem); }
+  body.v7 .v7-availability, body.v7 .hero-greeting { font-size: .8rem; padding: 8px 14px; }
+  body.v7 .project-img { height: 190px; }
+  body.v7 .project-card.flagship .project-img { height: 210px; }
+  body.v7 .project-body { padding: 20px; }
+}
+
+
+/* =====================================================================
+   19. RTL — logical properties & mirrored details
+   ===================================================================== */
+html[dir="rtl"] body.v7 .hero-title .w > span,
+html[dir="rtl"] body.v7 .v7-char { transform-origin: 50% 100%; }
+html[dir="rtl"] body.v7 .review::before { inset-inline-end: 22px; }
+html[dir="rtl"] body.v7 .faq summary { text-align: start; }
+html[dir="rtl"] body.v7 .form-group input[type="email"],
+html[dir="rtl"] body.v7 .form-group input[dir="ltr"] { text-align: left; }
+html[dir="rtl"] body.v7 .form-group input::placeholder,
+html[dir="rtl"] body.v7 .form-group textarea::placeholder { text-align: start; }
+html[dir="rtl"] body.v7 .v7-hscroll-track { direction: rtl; }
+html[dir="rtl"] body.v7 .btn:hover i.fa-paper-plane { transform: translate(-3px, -3px); }
+
+
+/* =====================================================================
+   20. PRINT
+   ===================================================================== */
+@media print {
+  body.v7 .v7-hero-mesh,
+  body.v7 .v7-scroll-indicator,
+  body.v7 .v7-hscroll-progress,
+  body.v7 #motionToggle,
+  body.v7 .marquee { display: none !important; }
+  body.v7 #home, body.v7 #home.v7-hero { min-height: auto; }
+  body.v7 .v7-hscroll-track { display: block !important; width: auto !important; }
+}
+
+/* ============================================================
+   V7.1 — Mobile overflow fixes (verified via headless Chrome)
+   Culprits found: .v7-hero-mesh bleeding past viewport,
+   #pageOverlay .overlay-mark wider than small screens,
+   .nav-actions pushed out by the new Motion button.
+   ============================================================ */
+body.v7 { overflow-x: clip; }
+body.v7 #home,
+body.v7 .page-hero,
+body.v7 .cv-page-hero,
+body.v7 .cs-hero,
+body.v7 main.nf {
+  position: relative;
+  overflow: clip;
+}
+body.v7 .v7-hero-mesh {
+  inset: 0;
+  max-width: 100%;
+}
+body.v7 #pageOverlay {
+  overflow: hidden;
+}
+body.v7 #pageOverlay .overlay-mark {
+  max-width: 100vw;
+  overflow: hidden;
+}
+@media (max-width: 720px) {
+  body.v7 .nav-actions { gap: .35rem; }
+  body.v7 .motion-btn { padding: .45rem .55rem; }
+  body.v7 .motion-btn span { display: none; }
+  body.v7 .nav-cta { display: none; }
+  body.v7 .lang-btn { padding-inline: .5rem; }
+}
+
+/* V7.2 — polish from screenshot review (hero size rebalanced in V7.3) */
+body.v7 #home .v7-giant {
+  font-size: clamp(2.4rem, 5.5vw, 4.75rem);
+  line-height: 1.08;
+}
+body.v7 .bento-tile a:not(.btn) {
+  color: var(--v7-accent, #f0b44c);
+  text-decoration: none;
+  font-weight: 600;
+}
+body.v7 .bento-tile a:not(.btn):hover { text-decoration: underline; }
+body.v7 .nav {
+  background: rgba(7, 11, 17, .82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+body.v7.light-mode .nav { background: rgba(255, 255, 255, .85); }
+
+/* =====================================================================
+   V7.1 — KINETIC MARQUEE (skills strip under the hero)
+   JS (animations.js §9) drives playbackRate + --mq-skew from
+   scroll velocity; CSS adds gradient-text shine, pulsing stars
+   and hover highlight. Everything here is killed by
+   body.motion-off (see §17) and works in RTL (logical props only).
+   ===================================================================== */
+body.v7 .marquee { position: relative; }
+body.v7 .marquee-track span {
+  transform: skewX(var(--mq-skew, 0deg)) scale(var(--mq-scale, 1));
+  background-image: linear-gradient(110deg,
+    var(--v7-muted) 35%, var(--v7-text, #f5f1e8) 50%, var(--v7-muted) 65%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: mqShine 7s linear infinite;
+  transition: --mq-scale .25s ease;
+}
+body.v7 .marquee-track span:nth-child(3n) { animation-delay: -2.3s; }
+body.v7 .marquee-track span:nth-child(3n+1) { animation-delay: -4.6s; }
+@keyframes mqShine {
+  from { background-position: 120% 0; }
+  to   { background-position: -120% 0; }
+}
+body.v7 .marquee-track span i {
+  -webkit-text-fill-color: var(--v7-accent);
+  animation: mqStar 2.8s ease-in-out infinite;
+  transform-origin: 50% 50%;
+}
+body.v7 .marquee-track span:nth-child(odd) i { animation-delay: -1.4s; }
+@keyframes mqStar {
+  0%, 100% { transform: rotate(0deg) scale(1); opacity: .75; }
+  50%      { transform: rotate(72deg) scale(1.35); opacity: 1; }
+}
+body.v7 .marquee:hover .marquee-track span { --mq-scale: 1; }
+body.v7 .marquee-track span:hover {
+  --mq-scale: 1.12;
+  background-image: linear-gradient(110deg,
+    var(--v7-accent) 35%, #fff3d6 50%, var(--v7-accent) 65%);
+}
+/* Light theme: keep the shine readable on a light strip */
+body.v7.light-mode .marquee-track span {
+  background-image: linear-gradient(110deg,
+    var(--v7-muted) 35%, #14100a 50%, var(--v7-muted) 65%);
+}
+body.v7.light-mode .marquee-track span:hover {
+  background-image: linear-gradient(110deg,
+    var(--v7-accent) 35%, #14100a 50%, var(--v7-accent) 65%);
+}
+/* V7.1: the "Motion: On" label may wrap to two lines inside the
+   nav button — intentional, keeps the nav from overflowing. */
+
+/* =====================================================================
+   V7.2 — LAYOUT UPGRADE
+   Work section becomes a vertical editorial showcase (flagship feature
+   panel + alternating large rows with ghost index numbers) instead of
+   the pinned horizontal track; sticky glass filter bar; site-wide
+   spacing/alignment polish. Motion system (V7.1) untouched.
+   ===================================================================== */
+
+/* --- Site-wide rhythm: anchor offset under fixed nav, footer air --- */
+body.v7 section[id] { scroll-margin-top: 92px; }
+body.v7 .section-head { margin-bottom: 64px; }
+body.v7 footer { padding: 44px 8%; }
+body.v7 .bento-grid { gap: 20px; grid-auto-rows: minmax(190px, auto); }
+body.v7 .bento-tile { padding: 32px; }
+
+/* --- Work header: title left, filters right (desktop) --- */
+body.v7 .v72-work {
+  padding: 120px 8%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "head filters" "wrap wrap";
+  column-gap: 48px; row-gap: 72px;
+}
+body.v7 .v72-work-head { grid-area: head; }
+body.v7 .v72-work-head .section-head { margin-bottom: 0; }
+body.v7 .v72-work .project-filters {
+  grid-area: filters; grid-row: 1 / -1;
+  align-self: start; justify-self: end; margin: 0;
+}
+body.v7 .v72-work .v7-hscroll-wrap { grid-area: wrap; }
+body.v7 .v72-filter-label { display: none; }
+
+/* Sticky glass filter bar while scrolling the projects (desktop) */
+@media (min-width: 1024px) {
+  body.v7 .v72-work .project-filters {
+    position: sticky; top: 96px; z-index: 60;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px; border-radius: 999px;
+    background: rgba(7, 12, 18, .68);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid var(--v7-border);
+    box-shadow: var(--v7-shadow);
+  }
+  body.v7.light-mode .v72-work .project-filters { background: rgba(244, 241, 234, .82); }
+  body.v7 .v72-filter-label {
+    display: inline-flex; align-items: center;
+    font-size: var(--v7-fs-micro); font-weight: 800;
+    letter-spacing: .08em; text-transform: uppercase;
+    color: var(--v7-accent); padding-inline: 12px 4px; white-space: nowrap;
+  }
+  html[dir="rtl"] body.v7 .v72-filter-label { letter-spacing: 0; text-transform: none; }
+}
+
+/* --- Editorial track: vertical, centered, generous whitespace --- */
+body.v7 .v72-work .v7-hscroll-wrap { overflow: visible; max-width: 1240px; margin: 0 auto; }
+body.v7 .v7-hscroll-track.v72-editorial {
+  display: flex !important; flex-direction: column;
+  width: auto !important; max-width: none;
+  gap: 88px; padding: 0;
+  counter-reset: v72proj;
+}
+
+/* --- Flagship: full-width cinematic feature panel --- */
+body.v7 .v72-editorial > .project-card.flagship {
+  flex-direction: column;
+  width: 100% !important; min-width: 0 !important; max-width: none !important;
+}
+body.v7 .v72-work .project-card.flagship .project-img { height: 460px; flex: none; }
+body.v7 .v72-work .flagship .project-body { padding: 46px 50px 42px; gap: 14px; }
+body.v7 .v72-work .flagship .project-name { font-size: clamp(1.7rem, 3vw, 2.25rem); letter-spacing: -.02em; }
+html[dir="rtl"] body.v7 .v72-work .flagship .project-name { letter-spacing: 0; }
+body.v7 .v72-work .flagship .project-desc { font-size: 1.06rem; max-width: 780px; }
+body.v7 .v72-work .flagship .flagship-badge { align-self: flex-start; margin-top: 4px; }
+body.v7 .v72-work .flagship .case-meta {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+  margin-top: 22px;
+}
+body.v7 .v72-work .flagship .case-meta li {
+  display: block; border-top: 2px solid var(--v7-border-hi); padding-top: 16px;
+  font-size: .95rem; line-height: 1.7;
+}
+body.v7 .v72-work .flagship .case-meta li::before { display: none; }
+body.v7 .v72-work .flagship .case-meta li b {
+  display: block; margin-bottom: 7px;
+  font-size: .76rem; font-weight: 800; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--v7-accent);
+}
+html[dir="rtl"] body.v7 .v72-work .flagship .case-meta li b { letter-spacing: 0; text-transform: none; font-size: .86rem; }
+body.v7 .v72-work .flagship .project-case {
+  align-self: flex-start; margin-top: 26px;
+  border: 1px solid var(--v7-border-hi); border-radius: 999px;
+  padding: 13px 26px; font-size: .95rem;
+  transition: transform var(--v7-t-fast), background var(--v7-t-fast), color var(--v7-t-fast);
+}
+body.v7 .v72-work .flagship .project-case:hover { background: var(--v7-glow-soft); transform: translateY(-2px); }
+body.v7 .v72-work .flagship .project-footer {
+  margin-top: 8px; padding-top: 22px;
+  border-top: 1px solid var(--v7-border);
+}
+body.v7 .v72-work .flagship .project-visit {
+  background: var(--v7-glow); color: var(--v7-on-accent);
+  border-radius: 999px; padding: 13px 28px; font-size: .95rem;
+  box-shadow: 0 10px 28px rgba(240, 180, 76, .35);
+  transition: transform var(--v7-t-fast), box-shadow var(--v7-t-fast);
+}
+body.v7 .v72-work .flagship .project-visit:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(240, 180, 76, .45); }
+
+/* --- Editorial rows: alternating image/text, ghost index numbers --- */
+body.v7 .v72-editorial > .project-card:not(.flagship):not(.project-cta) {
+  flex-direction: row; align-items: stretch;
+  width: 100% !important; min-width: 0 !important; max-width: none !important;
+  counter-increment: v72proj;
+}
+body.v7 .v72-editorial > .project-card:not(.flagship):not(.project-cta):nth-of-type(even) {
+  flex-direction: row-reverse;
+}
+body.v7 .v72-editorial > .project-card:not(.flagship):not(.project-cta) .project-img {
+  flex: 0 0 52%; height: auto; min-height: 0;
+  align-self: center; aspect-ratio: 16 / 10;
+  margin: 36px; border-radius: 18px;
+}
+body.v7 .v72-work .project-img img { height: 116%; margin-top: -8%; }
+body.v7 .v72-editorial > .project-card:not(.flagship):not(.project-cta) .project-body {
+  position: relative; flex: 1; padding: 46px 48px; justify-content: center; gap: 12px;
+}
+body.v7 .v72-editorial > .project-card:not(.flagship):not(.project-cta) .project-body::before {
+  content: counter(v72proj, decimal-leading-zero);
+  position: absolute; top: 10px; inset-inline-end: 30px;
+  font-size: 5rem; font-weight: 800; line-height: 1;
+  color: transparent; -webkit-text-stroke: 1.5px var(--v7-border-hi);
+  opacity: .45; pointer-events: none;
+}
+body.v7 .v72-editorial > .project-card:not(.flagship):not(.project-cta) .project-body > * { position: relative; z-index: 1; }
+body.v7 .v72-editorial .project-name { font-size: 1.75rem; letter-spacing: -.015em; }
+html[dir="rtl"] body.v7 .v72-editorial .project-name { letter-spacing: 0; }
+body.v7 .v72-editorial .project-desc { font-size: 1rem; max-width: 560px; }
+body.v7 .v72-editorial > .project-card:not(.flagship) .case-meta { margin-top: 16px; gap: 0; }
+body.v7 .v72-editorial > .project-card:not(.flagship) .case-meta li {
+  display: grid; grid-template-columns: 92px 1fr; gap: 14px;
+  border-top: 1px solid var(--v7-border); padding: 11px 0;
+  font-size: .9rem; line-height: 1.65;
+}
+body.v7 .v72-editorial > .project-card:not(.flagship) .case-meta li::before { display: none; }
+body.v7 .v72-editorial > .project-card:not(.flagship) .case-meta li b {
+  font-size: .74rem; font-weight: 800; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--v7-accent); padding-top: 3px;
+}
+html[dir="rtl"] body.v7 .v72-editorial > .project-card:not(.flagship) .case-meta li b { letter-spacing: 0; text-transform: none; font-size: .84rem; }
+body.v7 .v72-editorial > .project-card:not(.flagship) .project-footer {
+  margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--v7-border);
+}
+body.v7 .v72-editorial > .project-card:not(.flagship) .project-visit {
+  border: 1px solid var(--v7-border-hi); border-radius: 999px; padding: 10px 22px;
+  transition: transform var(--v7-t-fast), background var(--v7-t-fast);
+}
+body.v7 .v72-editorial > .project-card:not(.flagship) .project-visit:hover { background: var(--v7-glow-soft); transform: translateY(-2px); }
+body.v7 .v72-work .project-card:hover { transform: translateY(-5px); }
+
+/* --- CTA end card: full-width centered finale --- */
+body.v7 .v72-editorial > .project-cta {
+  width: 100% !important; min-width: 0 !important; max-width: none !important;
+  flex-direction: column; align-items: center; text-align: center;
+  padding: 64px 40px; gap: 16px;
+}
+body.v7 .v72-editorial > .project-cta .project-name { font-size: clamp(1.8rem, 3vw, 2.3rem); }
+body.v7 .v72-editorial > .project-cta .project-desc { max-width: 520px; margin: 0 auto; }
+
+/* --- Tablet / mobile: single column, full-width images --- */
+@media (max-width: 1023px) {
+  body.v7 .v72-work {
+    padding: 84px 6%;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "filters" "wrap";
+    row-gap: 36px;
+  }
+  body.v7 .v72-work .project-filters { grid-row: auto; justify-self: start; }
+  body.v7 .v7-hscroll-track.v72-editorial { gap: 52px; }
+  body.v7 .v72-editorial > .project-card:not(.flagship):not(.project-cta),
+  body.v7 .v72-editorial > .project-card:not(.flagship):not(.project-cta):nth-of-type(even) {
+    flex-direction: column;
+  }
+  body.v7 .v72-editorial > .project-card:not(.flagship):not(.project-cta) .project-img {
+    flex: none; height: 240px; min-height: 0; aspect-ratio: auto; margin: 0; border-radius: 0;
+  }
+  body.v7 .v72-editorial > .project-card:not(.flagship):not(.project-cta) .project-body { padding: 28px 24px; }
+  body.v7 .v72-editorial > .project-card:not(.flagship):not(.project-cta) .project-body::before {
+    font-size: 3.2rem; top: 6px; inset-inline-end: 20px;
+  }
+  body.v7 .v72-work .project-card.flagship .project-img { height: 260px; }
+  body.v7 .v72-work .flagship .project-body { padding: 30px 24px; }
+  body.v7 .v72-work .flagship .case-meta { grid-template-columns: 1fr; gap: 18px; }
+  body.v7 .v72-editorial > .project-card:not(.flagship) .case-meta li { grid-template-columns: 80px 1fr; }
+  body.v7 .v72-editorial > .project-cta { padding: 48px 24px; }
+  body.v7 .v72-work .project-filters { flex-wrap: wrap; }
+}
+
+/* =====================================================================
+   21. V7.3 — transparent portrait cutout + marquee hover-freeze
+   ===================================================================== */
+/* Hero portrait: floating cutout over a soft glow (no boxed card) */
+body.v7 .profile-card.v73-cutout {
+  background: none;
+  background-image: none;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  overflow: visible;
+  border-radius: 0;
+  isolation: isolate;
+}
+body.v7 .profile-card.v73-cutout::before {
+  /* retire the glass sheen overlay from the boxed card */
+  display: none;
+}
+body.v7 .profile-card.v73-cutout::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: 6% -4% 0;
+  background:
+    radial-gradient(58% 52% at 50% 38%, rgba(240,180,76,.30), transparent 68%),
+    radial-gradient(70% 60% at 50% 78%, rgba(255,138,61,.16), transparent 70%);
+  filter: blur(6px);
+}
+body.v7.light-mode .profile-card.v73-cutout::after {
+  background:
+    radial-gradient(58% 52% at 50% 38%, rgba(168,101,10,.22), transparent 68%),
+    radial-gradient(70% 60% at 50% 78%, rgba(194,97,12,.12), transparent 70%);
+}
+body.v7 .profile-card.v73-cutout img {
+  width: 100%; height: auto; max-height: 560px;
+  aspect-ratio: auto; object-fit: contain; object-position: center bottom;
+  border-radius: 0;
+  filter: drop-shadow(0 24px 34px rgba(0,0,0,.38));
+}
+body.v7.light-mode .profile-card.v73-cutout img {
+  filter: drop-shadow(0 22px 30px rgba(15,23,42,.22));
+}
+/* Name/role as a floating glass chip over the cutout's lower edge */
+body.v7 .profile-card.v73-cutout figcaption {
+  position: absolute; z-index: 4;
+  left: 50%; transform: translateX(-50%);
+  bottom: 10px; width: max-content; max-width: calc(100% - 24px);
+  text-align: center;
+}
+
+/* Bento tile portrait: cutout standing on a soft gradient tile */
+body.v7 .bento-tile img.v73-tile-cutout {
+  border-radius: calc(var(--v7-radius) - 8px);
+  max-height: 260px; width: auto; align-self: flex-start;
+  background:
+    radial-gradient(75% 70% at 50% 30%, rgba(240,180,76,.28), transparent 70%),
+    linear-gradient(160deg, rgba(240,180,76,.14), rgba(255,138,61,.06));
+  object-fit: contain; object-position: center bottom;
+}
+body.v7.light-mode .bento-tile img.v73-tile-cutout {
+  background:
+    radial-gradient(75% 70% at 50% 30%, rgba(168,101,10,.20), transparent 70%),
+    linear-gradient(160deg, rgba(168,101,10,.10), rgba(194,97,12,.05));
+}
+
+/* Marquee hover-freeze (CSS fallback; JS also pause()s the WAAPI anim) */
+body.v7 .marquee:hover .marquee-track,
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* V7.3 final hero type balance (wins over the V7.2 polish block above) */
+body.v7 #home .v7-giant, body.v7 #home .hero-title {
+  font-size: clamp(2.4rem, 5.5vw, 4.75rem);
+  line-height: 1.08;
+  max-width: 14em;
+}
+html[dir="rtl"] body.v7 #home .v7-giant,
+html[dir="rtl"] body.v7 #home .hero-title {
+  font-size: clamp(2.1rem, 4.8vw, 4rem);
+  line-height: 1.35;
+  max-width: 15em;
+}
+@media (max-width: 640px) {
+  body.v7 #home .v7-giant, body.v7 #home .hero-title { font-size: clamp(2rem, 9.5vw, 2.6rem); }
+  html[dir="rtl"] body.v7 #home .v7-giant,
+  html[dir="rtl"] body.v7 #home .hero-title { font-size: clamp(1.9rem, 9vw, 2.4rem); }
+}
+@media (max-width: 420px) {
+  body.v7 #home .v7-giant, body.v7 #home .hero-title { font-size: clamp(1.9rem, 10vw, 2.4rem); }
+}
+/* V7.3: tighter hero rhythm so CTAs + trust row fit above the fold */
+body.v7 #home, body.v7 #home.v7-hero { padding-top: 120px; padding-bottom: 72px; }
+body.v7 .v7-availability, body.v7 .hero-greeting { margin-bottom: 20px; }
+body.v7 .role-rotator { margin-bottom: 16px; }
+body.v7 .hero-desc { margin-bottom: 28px; }
+body.v7 .hero-btns { margin-bottom: 24px; }
+body.v7 .proof-strip { margin-top: 22px; }
+
+/* =====================================================================
+   22. V7.4 — hero fit for 1366×768 (old-portfolio proportions)
+   Title back to 3 balanced lines; tighter hero rhythm so the FULL hero
+   (badge, title, rotator, desc, CTAs, trust, proof, portrait, stats)
+   is visible without scrolling at 1366×768 and 1440×900.
+   ===================================================================== */
+:root {
+  --v7-fs-giant:   clamp(2.2rem, 4.2vw, 3.75rem);
+  --v7-fs-display: clamp(1.9rem, 3.4vw, 2.9rem);
+  --v7-fs-h2:      clamp(1.6rem, 2.8vw, 2.25rem);
+}
+
+/* Hero frame: less top air, content centred in the viewport */
+body.v7 #home, body.v7 #home.v7-hero { padding: 108px 8% 52px; }
+body.v7 .hero-inner { gap: 56px; }
+
+/* Title: ~57px at 1366px wide → 3 lines, old-portfolio balance */
+body.v7 #home .v7-giant, body.v7 #home .hero-title {
+  font-size: clamp(2.2rem, 4.2vw, 3.75rem);
+  line-height: 1.12;
+  max-width: 13em;
+  margin-bottom: 14px;
+}
+html[dir="rtl"] body.v7 #home .v7-giant,
+html[dir="rtl"] body.v7 #home .hero-title {
+  font-size: clamp(1.9rem, 4vw, 3.25rem);
+  line-height: 1.4;
+  max-width: 14em;
+}
+
+/* Tighter vertical rhythm down the left column */
+body.v7 .v7-availability, body.v7 .hero-greeting { margin-bottom: 16px; padding: 8px 16px; }
+body.v7 .role-rotator { font-size: clamp(1rem, 1.6vw, 1.2rem); margin-bottom: 12px; }
+body.v7 .hero-desc { font-size: 16px; line-height: 1.65; margin-bottom: 22px; }
+body.v7 .hero-btns { margin-bottom: 18px; }
+body.v7 .hero-trust { gap: 8px 22px; }
+body.v7 .proof-strip { margin-top: 18px; }
+body.v7 .proof-strip .proof-item { padding: 8px 14px; font-size: .8rem; }
+
+/* Right column: slightly shorter cutout + compact stats */
+body.v7 .hero-right { gap: 16px; }
+body.v7 .profile-card.v73-cutout img { max-height: 440px; }
+body.v7 .profile-card.v73-cutout figcaption { padding: 10px 16px; bottom: 8px; }
+body.v7 .hero-stats .stat-item { padding: 12px 14px; }
+body.v7 .stat-num { font-size: clamp(1.4rem, 2vw, 1.75rem); }
+
+/* Section titles: keep hierarchy, stop them dominating the content */
+body.v7 .section-title { font-size: var(--v7-fs-h2); line-height: 1.15; }
+html[dir="rtl"] body.v7 .section-title { line-height: 1.4; }
+
+@media (max-width: 1100px) {
+  body.v7 .hero-inner { gap: 40px; }
+  body.v7 .profile-card.v73-cutout img { max-height: 400px; }
+}
+@media (max-width: 640px) {
+  body.v7 #home, body.v7 #home.v7-hero { padding: 96px 6% 48px; }
+  body.v7 #home .v7-giant, body.v7 #home .hero-title { font-size: clamp(1.9rem, 8.5vw, 2.3rem); }
+  html[dir="rtl"] body.v7 #home .v7-giant,
+  html[dir="rtl"] body.v7 #home .hero-title { font-size: clamp(1.8rem, 8vw, 2.15rem); }
+  body.v7 .profile-card.v73-cutout img { max-height: 340px; }
+}
+@media (max-width: 420px) {
+  body.v7 #home .v7-giant, body.v7 #home .hero-title { font-size: clamp(1.8rem, 9vw, 2.15rem); }
 }

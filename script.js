@@ -8,7 +8,12 @@
 const $  = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const IS_AR = document.documentElement.lang === "ar";
-const REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* V7.1: animations are ON by default for everyone (owner's choice).
+   "Reduced" here now means only that the visitor explicitly turned
+   motion OFF via the Motion toggle (persisted by animations.js
+   under 'motionPrefV71'); the OS prefers-reduced-motion setting no
+   longer disables this site's animations. */
+const REDUCED = (() => { try { return localStorage.getItem("motionPrefV71") === "off"; } catch (e) { return false; } })();
 
 /* localStorage can throw (private mode, blocked cookies) → never let it break the page */
 const store = {

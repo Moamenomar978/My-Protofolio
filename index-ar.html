@@ -6,6 +6,10 @@
   <title>مؤمن فتحي | مطوّر واجهات أمامية — صفحات هبوط ومواقع شركات</title>
   <meta name="description" content="مطوّر واجهات أمامية مستقل أبني صفحات هبوط ومواقع شركات وتطبيقات ويب سريعة ومتجاوبة. شاهد مشاريع حيّة واطلب عرض سعر مجاني خلال 24 ساعة.">
   <meta name="theme-color" content="#0b1118">
+  <meta name="robots" content="index, follow">
+  <!-- TODO: replace your-domain.com with your real domain, then uncomment:
+  <link rel="canonical" href="https://your-domain.com/index-ar.html">
+  <meta property="og:url" content="https://your-domain.com/index-ar.html"> -->
   <meta property="og:title" content="مؤمن فتحي | مطوّر واجهات أمامية — صفحات هبوط ومواقع شركات">
   <meta property="og:description" content="مطوّر واجهات أمامية مستقل أبني صفحات هبوط ومواقع شركات وتطبيقات ويب سريعة ومتجاوبة. شاهد مشاريع حيّة واطلب عرض سعر مجاني خلال 24 ساعة.">
   <meta property="og:type" content="website">
@@ -23,7 +27,19 @@
   <link rel="stylesheet" href="style.css">
   <noscript><style>.reveal,.reveal-left,.reveal-right,.skills-tools .tool-pill,.skills-tools .soft-pill{opacity:1!important;transform:none!important}</style></noscript>
 </head>
-<body>
+<body class="v7">
+<div id="preloader" role="status" aria-label="Loading">
+  <div class="preloader-inner">
+    <span class="preloader-logo">M</span>
+    <div class="preloader-track"><div class="preloader-bar"></div></div>
+    <p class="preloader-pct">0%</p>
+    <p class="preloader-name">مؤمن فتحي</p>
+  </div>
+</div>
+<div id="pageOverlay" aria-hidden="true"><span class="overlay-mark">M</span></div>
+<div id="cursorDot" aria-hidden="true"></div>
+<div id="cursorRing" aria-hidden="true"><span class="cursor-label"></span></div>
+
 <a class="skip-link" href="#main">انتقل إلى المحتوى</a>
 <div class="scroll-progress"></div>
 <nav class="nav" id="navbar" aria-label="القائمة الرئيسية">
@@ -48,11 +64,15 @@
 
 <main id="main">
 
-<section id="home">
+<section id="home" class="v7-hero">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="v7-hero-mesh" aria-hidden="true"></div>
+  <div class="v7-noise" aria-hidden="true"></div>
   <div class="hero-inner">
     <div class="hero-left">
-      <p class="hero-greeting"><span class="hero-greeting-dot"></span> متاح لمشاريع جديدة</p>
-      <h1 class="hero-title">أبني مواقع سريعة ونظيفة تحوّل الزوّار إلى عملاء.</h1>
+      <p class="hero-greeting v7-availability"><span class="hero-greeting-dot"></span> متاح لمشاريع جديدة</p>
+      <h1 class="hero-title v7-giant"><span class="v7-word">أبني</span> <span class="v7-word">مواقع</span> <span class="v7-word">سريعة</span> <span class="v7-word">ونظيفة</span> <span class="v7-word">تحوّل</span> <span class="v7-word">الزوّار</span> <span class="v7-word">إلى</span> <span class="v7-word">عملاء.</span></h1>
+      <p class="role-rotator"><span class="role-prefix">أتخصص في</span> <span class="role-rotator-text">صفحات هبوط تحوّل الزوّار لعملاء</span></p>
       <p class="hero-desc">
         أنا مؤمن فتحي، مطوّر واجهات أمامية. أصمّم وأبرمج صفحات هبوط ومواقع شركات
         وتطبيقات ويب صغيرة تظهر بشكل ممتاز على كل الأجهزة وتسهّل على العميل التواصل معك.
@@ -67,11 +87,17 @@
         <li><i class="fa-solid fa-circle-check"></i> متدرّب في ITI</li>
         <li><i class="fa-solid fa-circle-check"></i> عن بُعد لأي مكان</li>
       </ul>
+      <div class="proof-strip reveal" data-delay="5">
+        <span class="proof-item"><i class="fa-solid fa-star"></i> تقييم <strong>5 نجوم</strong> موثّق على خمسات</span>
+        <span class="proof-item"><i class="fa-solid fa-graduation-cap"></i> <strong>ITI</strong> Angular · 144 ساعة</span>
+        <span class="proof-item"><i class="fa-solid fa-cash-register"></i> نظام كاشير يعمل في <strong>محل حقيقي</strong></span>
+        <span class="proof-item"><i class="fa-solid fa-clock"></i> رد خلال <strong>24 ساعة</strong></span>
+      </div>
     </div>
 
     <div class="hero-right">
-      <figure class="profile-card">
-        <img src="protofolio.webp" alt="صورة مؤمن فتحي" width="800" height="1066" fetchpriority="high">
+      <figure class="profile-card v73-cutout">
+        <img src="protofolio-cutout.webp" alt="صورة مؤمن فتحي" width="887" height="1072" fetchpriority="high">
         <figcaption><strong>مؤمن فتحي</strong><span>مطوّر واجهات أمامية · مصر</span></figcaption>
       </figure>
       <div class="hero-stats">
@@ -81,7 +107,84 @@
       </div>
     </div>
   </div>
+  <a class="v7-scroll-indicator" href="#services" aria-label="مرر لأسفل"><span class="v7-scroll-dot"></span></a>
 </section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span><i class="fa-solid fa-star"></i> Angular</span><span><i class="fa-solid fa-star"></i> HTML5 و CSS3</span><span><i class="fa-solid fa-star"></i> JavaScript</span><span><i class="fa-solid fa-star"></i> تصميم متجاوب</span><span><i class="fa-solid fa-star"></i> صفحات هبوط</span><span><i class="fa-solid fa-star"></i> مواقع شركات</span><span><i class="fa-solid fa-star"></i> أنظمة كاشير</span><span><i class="fa-solid fa-star"></i> أنظمة حجوزات</span><span><i class="fa-solid fa-star"></i> تصميم واجهات</span><span><i class="fa-solid fa-star"></i> Figma</span>
+    <span><i class="fa-solid fa-star"></i> Angular</span><span><i class="fa-solid fa-star"></i> HTML5 و CSS3</span><span><i class="fa-solid fa-star"></i> JavaScript</span><span><i class="fa-solid fa-star"></i> تصميم متجاوب</span><span><i class="fa-solid fa-star"></i> صفحات هبوط</span><span><i class="fa-solid fa-star"></i> مواقع شركات</span><span><i class="fa-solid fa-star"></i> أنظمة كاشير</span><span><i class="fa-solid fa-star"></i> أنظمة حجوزات</span><span><i class="fa-solid fa-star"></i> تصميم واجهات</span><span><i class="fa-solid fa-star"></i> Figma</span>
+  </div>
+</div>
+
+<!-- <section id="bento" class="v7-bento">
+  <div class="section-head">
+    <p class="section-tag reveal">لمحة سريعة</p>
+    <h2 class="section-title reveal" data-delay="1">كل شيء عني، في شبكة واحدة</h2>
+  </div>
+  <div class="bento-grid">
+    <div class="bento-tile tile-lg reveal" data-delay="1">
+      <img class="v73-tile-cutout" src="protofolio-cutout.webp" alt="صورة مؤمن فتحي" width="200" height="242" loading="lazy" decoding="async">
+      <h3>مؤمن فتحي</h3>
+      <p>أنا مطوّر واجهات أمامية من مصر وأعمل مع العملاء عن بُعد.</p>
+      <a href="#about">المزيد عني <i class="fa-solid fa-arrow-left"></i></a>
+    </div>
+    <div class="bento-tile reveal" data-delay="2">
+      <h3>بالأرقام</h3>
+      <div class="hero-stats">
+        <div class="stat-item"><span class="stat-num" data-target="5" data-suffix="">0</span><span class="stat-label">مشاريع منشورة</span></div>
+        <div class="stat-item"><span class="stat-num" data-target="144" data-suffix="">0</span><span class="stat-label">ساعة تدريب في ITI</span></div>
+        <div class="stat-item"><span class="stat-num" data-target="5" data-suffix="★">0</span><span class="stat-label">تقييم على خمسات</span></div>
+      </div>
+    </div>
+    <div class="bento-tile tile-wide reveal" data-delay="3">
+      <h3>الخدمات</h3>
+      <ul>
+        <li>صفحات الهبوط <span>ابتداءً من 35$</span></li>
+        <li>مواقع الشركات <span>ابتداءً من 50$</span></li>
+        <li>إعادة تصميم موقع <span>ابتداءً من 60$</span></li>
+        <li>تصميم واجهات <span>ابتداءً من 40$</span></li>
+      </ul>
+      <a href="services-ar.html">شاهد كل الخدمات <i class="fa-solid fa-arrow-left"></i></a>
+    </div>
+    <div class="bento-tile reveal" data-delay="4">
+      <h3><span class="hero-greeting-dot"></span> متاح لمشاريع جديدة</h3>
+      <p>أرد خلال 24 ساعة. مصر، وأعمل عن بُعد مع عملاء من أي مكان.</p>
+    </div>
+    <div class="bento-tile reveal" data-delay="5">
+      <h3>Cafe Manager</h3>
+      <p>نظام كاشير رئيسي يعمل أوفلاين 100% في محل حقيقي — شراء مرة واحدة بدون اشتراك.</p>
+      <a href="case-study-ar.html">اكتشف تفاصيل المشروع <i class="fa-solid fa-arrow-left"></i></a>
+    </div>
+    <div class="bento-tile tile-wide reveal" data-delay="6">
+      <h3>التقنيات التي أعمل بها</h3>
+      <div class="tools-grid">
+        <div class="tool-pill"><i class="fa-brands fa-angular"></i> Angular</div>
+        <div class="tool-pill"><i class="fa-brands fa-html5"></i> HTML5</div>
+        <div class="tool-pill"><i class="fa-brands fa-css3-alt"></i> CSS3</div>
+        <div class="tool-pill"><i class="fa-brands fa-js"></i> JavaScript</div>
+        <div class="tool-pill"><i class="fa-brands fa-bootstrap"></i> Bootstrap</div>
+        <div class="tool-pill"><i class="fa-solid fa-pen-nib"></i> Figma</div>
+        <div class="tool-pill"><i class="fa-brands fa-git-alt"></i> Git</div>
+      </div>
+    </div>
+    <div class="bento-tile reveal" data-delay="7">
+      <h3>تجدني على</h3>
+      <div class="contact-socials">
+        <a href="https://github.com/Moamenomar978" target="_blank" rel="noopener" class="contact-social-btn" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/moamen-fathy-67161a352/" target="_blank" rel="noopener" class="contact-social-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://khamsat.com/user/moamenomar10" target="_blank" rel="noopener" class="contact-social-btn" aria-label="خمسات" title="خمسات"><i class="fa-solid fa-store"></i></a>
+        <a href="https://www.instagram.com/moamen_omar10/" target="_blank" rel="noopener" class="contact-social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://wa.me/201224234925" target="_blank" rel="noopener" class="contact-social-btn" aria-label="واتساب"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="bento-tile reveal" data-delay="8">
+      <h3>ابدأ مشروعك</h3>
+      <p>أخبرني بما تحتاجه وسأرسل لك نطاق عمل وسعراً واضحاً، عادةً خلال يوم.</p>
+      <a href="#contact" class="btn btn-primary">اطلب عرض سعر مجاني</a>
+    </div>
+  </div>
+</section> -->
 
 <section id="services" class="band">
   <div class="section-head">
@@ -98,23 +201,26 @@
   <p class="band-link reveal"><a href="services-ar.html">شاهد كل الخدمات وما تشمله <i class="fa-solid fa-arrow-right"></i></a></p>
 </section>
 
-<section id="projects">
+<section id="projects" class="v72-work">
+  <div class="v72-work-head">
   <div class="section-head">
     <p class="section-tag reveal">أعمال مختارة</p>
     <h2 class="section-title reveal" data-delay="1">مشاريع حيّة يمكنك فتحها وتجربتها</h2>
     <p class="section-sub reveal" data-delay="2">كل مشروع هنا منشور فعلاً. افتحه وجرّبه كما يفعل أي زائر حقيقي.</p>
   </div>
+  </div>
   <div class="project-filters reveal" data-delay="3" role="group" aria-label="تصفية المشاريع">
+    <span class="v72-filter-label" aria-hidden="true">أعمال مختارة</span>
     <button class="filter-btn active" data-filter="all">الكل</button>
     <button class="filter-btn" data-filter="landing">صفحات هبوط</button>
     <button class="filter-btn" data-filter="ecommerce">متاجر إلكترونية</button>
     <button class="filter-btn" data-filter="webapp">تطبيقات ويب</button>
   </div>
-  <div class="projects-grid">
+  <div class="v7-hscroll-wrap"><div class="v7-hscroll-track v72-editorial">
 
-    <article class="project-card reveal" data-delay="1" data-category="ecommerce">
+    <article class="project-card v7-card flagship reveal" data-delay="1" data-category="ecommerce">
       <a class="project-img" href="https://moamenomar978.github.io/Cafe-Manager/" target="_blank" rel="noopener" aria-label="عرض نظام إدارة المقهى">
-        <img src="project4.webp" alt="لوحة تحكم نظام كاشير وإدارة المقاهي" width="1280" height="776" loading="lazy">
+        <img src="project4.webp" alt="لوحة تحكم نظام كاشير وإدارة المقاهي" width="1280" height="776" loading="lazy" decoding="async">
         <span class="project-img-overlay"><span class="proj-link-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
       </a>
       <div class="project-body">
@@ -129,7 +235,9 @@
         <p class="project-desc">
           نظام كاشير وإدارة متكامل باللغة العربية للمقاهي والمطاعم والمخابز والمحلات التجارية. يتم تثبيت النسخة الكاملة على جهاز الكاشير وتعمل دون الحاجة إلى اتصال بالإنترنت أو اشتراك شهري. كما يمكنك تجربة النسخة التجريبية مباشرة من المتصفح.
         </p>
-        <a class="project-case" href="case-study.html">اكتشف تفاصيل المشروع <i class="fa-solid fa-arrow-left"></i></a>
+        <span class="flagship-badge"><i class="fa-solid fa-crown"></i> دراسة الحالة الرئيسية</span>
+        <ul class="case-meta"><li><b>المشكلة</b> المحلات تخسر أرباحاً بسبب أخطاء الكاشير ونقص المخزون ورسوم الاشتراكات الشهرية.</li><li><b>دوري</b> بنيت نظام الكاشير كاملاً: بيع ومخزون وتقارير وصلاحيات موظفين ونسخ احتياطي.</li><li><b>النتيجة</b> يعمل أوفلاين 100% في محل حقيقي اليوم — شراء مرة واحدة بدون اشتراك.</li></ul>
+        <a class="project-case" href="case-study-ar.html">اكتشف تفاصيل المشروع <i class="fa-solid fa-arrow-left"></i></a>
         <div class="project-footer">
           <div class="project-stack">
             <div class="stack-icon" title="HTML5"><i class="fa-brands fa-html5"></i></div>
@@ -141,9 +249,9 @@
       </div>
     </article>
   
-    <article class="project-card reveal" data-delay="2" data-category="webapp">
+    <article class="project-card v7-card reveal" data-delay="2" data-category="webapp">
       <a class="project-img" href="https://moamenomar978.github.io/Flex_Zone/" target="_blank" rel="noopener" aria-label="عرض مشروع Flex Zone">
-        <img src="project6.webp" alt="منصة Flex Zone لإدارة اللياقة البدنية" width="1280" height="719" loading="lazy">
+        <img src="project6.webp" alt="منصة Flex Zone لإدارة اللياقة البدنية" width="1280" height="719" loading="lazy" decoding="async">
         <span class="project-img-overlay"><span class="proj-link-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
       </a>
       <div class="project-body">
@@ -156,6 +264,7 @@
           منصة متكاملة للياقة البدنية وإدارة التدريبات، تجمع بين التصميم العصري والوظائف التفاعلية. يمكن تطوير مشاريع مشابهة أو تخصيص المنصة لتناسب مختلف المجالات مثل التعليم والحجوزات والخدمات.
           يتضمن المشروع نظام تسجيل دخول وإنشاء حسابات، والتحقق من البيانات، وإدارة صلاحيات المستخدمين، وحماية الصفحات باستخدام Route Guards.
         </p>
+        <ul class="case-meta"><li><b>المشكلة</b> الجيمات والمدربون يحتاجون منصة واحدة للأعضاء والخطط والمتابعة.</li><li><b>دوري</b> بنيت المنصة كاملة: تسجيل دخول بحماية للصفحات، كلاسات وخطط ولوحات متابعة.</li><li><b>النتيجة</b> نظام حي قابل لإعادة الاستخدام في الصحة أو التعليم أو الحجوزات.</li></ul>
         <div class="project-footer">
           <div class="project-stack">
             <div class="stack-icon" title="HTML5"><i class="fa-brands fa-html5"></i></div>
@@ -168,9 +277,9 @@
       </div>
     </article>
   
-    <article class="project-card reveal" data-delay="3" data-category="webapp">
+    <article class="project-card v7-card reveal" data-delay="3" data-category="webapp">
       <a class="project-img" href="https://moamenomar978.github.io/lara-beauty/#/home" target="_blank" rel="noopener" aria-label="عرض مشروع Lara Beauty">
-        <img src="project5.webp" alt="موقع Lara Beauty للحجوزات الإلكترونية" width="1280" height="719" loading="lazy">
+        <img src="project5.webp" alt="موقع Lara Beauty للحجوزات الإلكترونية" width="1280" height="719" loading="lazy" decoding="async">
         <span class="project-img-overlay"><span class="proj-link-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
       </a>
       <div class="project-body">
@@ -182,6 +291,7 @@
         <p class="project-desc">
           نظام حجوزات إلكتروني مخصص لصالونات التجميل والمنتجعات والعيادات. يتيح للعملاء حجز المواعيد المتاحة بسهولة من خلال أربع خطوات، مع لوحة تحكم لإدارة الحجوزات ومساعد ذكي يعمل بالذكاء الاصطناعي للإجابة عن استفسارات العملاء على مدار الساعة. يدعم اللغتين العربية والإنجليزية.
         </p>
+        <ul class="case-meta"><li><b>المشكلة</b> الصالونات تخسر حجوزات بسبب المكالمات وتضارب المواعيد.</li><li><b>دوري</b> بنيت حجزاً من 4 خطوات مع لوحة إدارة ومساعد ذكاء اصطناعي.</li><li><b>النتيجة</b> العملاء يحجزون مواعيد متاحة فعلاً بالعربية أو الإنجليزية في أي وقت.</li></ul>
         <div class="project-footer">
           <div class="project-stack">
             <div class="stack-icon" title="HTML5"><i class="fa-brands fa-html5"></i></div>
@@ -194,9 +304,9 @@
       </div>
     </article>
   
-    <article class="project-card reveal" data-delay="4" data-category="landing">
+    <article class="project-card v7-card reveal" data-delay="4" data-category="landing">
       <a class="project-img" href="https://moamenomar978.github.io/restaurant/" target="_blank" rel="noopener" aria-label="عرض موقع مطعم Jamr">
-        <img src="project7.webp" alt="الصفحة الرئيسية لمطعم Jamr" width="1280" height="717" loading="lazy">
+        <img src="project7.webp" alt="الصفحة الرئيسية لمطعم Jamr" width="1280" height="717" loading="lazy" decoding="async">
         <span class="project-img-overlay"><span class="proj-link-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
       </a>
       <div class="project-body">
@@ -208,6 +318,7 @@
         <p class="project-desc">
           تصميم صفحة هبوط عصرية ومتجاوبة لمطعم، تتضمن واجهة رئيسية جذابة، ونبذة عن المطعم، وقائمة الطعام، والعروض الخاصة، وآراء العملاء، ومعرض الصور، وبيانات التواصل. يتميز التصميم بواجهة أنيقة وحركات سلسة وتجربة استخدام سهلة تشجع الزوار على التفاعل وطلب الطعام.
         </p>
+        <ul class="case-meta"><li><b>المشكلة</b> المطاعم تحتاج صفحة تحوّل الزائر إلى طلب.</li><li><b>دوري</b> صممت وبنيت صفحة الهبوط: منيو وعروض وآراء ومعرض صور.</li><li><b>النتيجة</b> صفحة أنيقة وسريعة مصممة لتشجيع الطلب أونلاين.</li></ul>
         <div class="project-footer">
           <div class="project-stack">
             <div class="stack-icon" title="HTML5"><i class="fa-brands fa-html5"></i></div>
@@ -220,9 +331,9 @@
       </div>
     </article>
   
-    <article class="project-card reveal" data-delay="5" data-category="ecommerce">
+    <article class="project-card v7-card reveal" data-delay="5" data-category="ecommerce">
       <a class="project-img" href="https://moamenomar978.github.io/LUXE-STORE/" target="_blank" rel="noopener" aria-label="عرض متجر LUXE">
-        <img src="project2.webp" alt="الواجهة الرئيسية لمتجر LUXE للأزياء" width="1280" height="717" loading="lazy">
+        <img src="project2.webp" alt="الواجهة الرئيسية لمتجر LUXE للأزياء" width="1280" height="717" loading="lazy" decoding="async">
         <span class="project-img-overlay"><span class="proj-link-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
       </a>
       <div class="project-body">
@@ -234,6 +345,7 @@
         <p class="project-desc">
           متجر إلكتروني أنيق لعلامة تجارية متخصصة في الأزياء الفاخرة، يتميز بتصميم عصري وألوان راقية، مع عرض جذاب للمنتجات، وسلة تسوق تفاعلية، وتجربة تصفح سلسة ومتوافقة مع مختلف الأجهزة.
         </p>
+        <ul class="case-meta"><li><b>المشكلة</b> علامة فاخرة تحتاج واجهة متجر بمستوى منتجاتها.</li><li><b>دوري</b> بنيت واجهة المتجر مع معارض منتجات وتفاعلات سلة.</li><li><b>النتيجة</b> واجهة داكنة أنيقة تناسب هوية العلامة.</li></ul>
         <div class="project-footer">
           <div class="project-stack">
             <div class="stack-icon" title="HTML5"><i class="fa-brands fa-html5"></i></div>
@@ -245,9 +357,9 @@
       </div>
     </article>
   
-    <article class="project-card reveal" data-delay="6" data-category="ecommerce">
+    <article class="project-card v7-card reveal" data-delay="6" data-category="ecommerce">
       <a class="project-img" href="https://moamenomar978.github.io/volt-techstore/" target="_blank" rel="noopener" aria-label="عرض متجر Volt Tech">
-        <img src="project3.webp" alt="متجر Volt Tech للأجهزة الإلكترونية" width="1280" height="717" loading="lazy">
+        <img src="project3.webp" alt="متجر Volt Tech للأجهزة الإلكترونية" width="1280" height="717" loading="lazy" decoding="async">
         <span class="project-img-overlay"><span class="proj-link-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
       </a>
       <div class="project-body">
@@ -259,6 +371,7 @@
         <p class="project-desc">
           واجهة متجر إلكتروني متخصصة في الأجهزة الإلكترونية، توفر تجربة تسوق تفاعلية من خلال تصفية المنتجات، وسلة تسوق ديناميكية، وتصميم عصري يعكس هوية تقنية مميزة.
         </p>
+        <ul class="case-meta"><li><b>المشكلة</b> متسوقو الإلكترونيات يحتاجون فلترة ومقارنة سريعة.</li><li><b>دوري</b> بنيت فلترة منتجات وسلة تفاعلية بهوية بصرية جريئة.</li><li><b>النتيجة</b> واجهة حديثة الوصول فيها للمنتج يستغرق ثواني.</li></ul>
         <div class="project-footer">
           <div class="project-stack">
             <div class="stack-icon" title="HTML5"><i class="fa-brands fa-html5"></i></div>
@@ -270,9 +383,9 @@
       </div>
     </article>
   
-    <article class="project-card reveal" data-delay="7" data-category="landing">
+    <article class="project-card v7-card reveal" data-delay="7" data-category="landing">
       <a class="project-img" href="https://moamenomar978.github.io/Eduplatform-landing/" target="_blank" rel="noopener" aria-label="عرض منصة Eduplatform">
-        <img src="project1.webp" alt="الصفحة الرئيسية لمنصة Eduplatform التعليمية" width="1280" height="717" loading="lazy">
+        <img src="project1.webp" alt="الصفحة الرئيسية لمنصة Eduplatform التعليمية" width="1280" height="717" loading="lazy" decoding="async">
         <span class="project-img-overlay"><span class="proj-link-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
       </a>
       <div class="project-body">
@@ -284,6 +397,7 @@
         <p class="project-desc">
           تصميم صفحة هبوط متجاوبة لمنصة تعليم إلكتروني، تتميز بتنسيق واضح ومنظم، وحركات انتقالية سلسة، وواجهة جذابة مع أزرار دعوة لاتخاذ إجراء تساعد على جذب الطلاب وتشجيعهم على التسجيل.
         </p>
+        <ul class="case-meta"><li><b>المشكلة</b> منصة تعليمية تحتاج تسجيلات، لا زيارات فقط.</li><li><b>دوري</b> بنيت صفحة هبوط متجاوبة بدعوة قوية لاتخاذ إجراء.</li><li><b>النتيجة</b> صفحة واضحة متحركة تركز على هدف واحد: التسجيل.</li></ul>
         <div class="project-footer">
           <div class="project-stack">
             <div class="stack-icon" title="HTML5"><i class="fa-brands fa-html5"></i></div>
@@ -295,7 +409,7 @@
       </div>
     </article>
   
-    <a class="project-card project-cta reveal" data-delay="6" data-category="cta" href="#contact">
+    <a class="project-card v7-card project-cta reveal" data-delay="6" data-category="cta" href="#contact">
       <h3 class="project-name">مشروعك القادم قد يكون هنا!</h3>
       <p class="project-desc">
         هل لديك فكرة أو مشروع ترغب في تنفيذه؟ تواصل معي لمناقشة متطلباتك والحصول على عرض واضح للتكلفة ومدة التنفيذ، عادةً خلال 24 ساعة.
@@ -303,7 +417,7 @@
       <span class="btn btn-primary">ابدأ مشروعك الآن</span>
     </a>
   
-  </div>
+  </div></div>
 </section>
 
 <section id="process" class="band">
@@ -312,6 +426,7 @@
     <h2 class="section-title reveal" data-delay="1">من أول رسالة إلى الإطلاق في أربع خطوات</h2>
   </div>
   <ol class="steps">
+    <div class="v7-progress-line" aria-hidden="true"></div>
     <li class="step reveal" data-delay="1"><span class="step-n">1</span><h3>أخبرني بما تحتاجه</h3><p>راسلني أو تحدث معي على واتساب. أسألك عن هدفك ومحتواك وموعد التسليم المطلوب.</p></li>
     <li class="step reveal" data-delay="2"><span class="step-n">2</span><h3>تستلم النطاق والسعر</h3><p>تصلك خطة مكتوبة بما يشمله العمل والمدة وسعر ثابت قبل أن نبدأ.</p></li>
     <li class="step reveal" data-delay="3"><span class="step-n">3</span><h3>التصميم والتنفيذ</h3><p>أبني الموقع وأشاركك التقدم لتراجعه وتطلب التعديلات أثناء العمل.</p></li>
@@ -516,5 +631,9 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
 <script src="script.js"></script>
+<script defer src="vendor/gsap.min.js"></script>
+<script defer src="vendor/ScrollTrigger.min.js"></script>
+<script defer src="vendor/lenis.min.js"></script>
+<script defer src="animations.js"></script>
 </body>
 </html>
